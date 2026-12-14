@@ -208,7 +208,9 @@ export function stack() {
     const step = Math.min(120, box.clientWidth * 0.1);
     cards.forEach((c, i) => {
       const k = wrap(i - cur), a = Math.abs(k);
-      const props = { x: k * step * spread, y: a * 22 * spread, rotation: k * 7 * spread, zIndex: 20 - a };
+      // phones: only the card and its two neighbours, so nothing is cut by the screen edge
+      const narrow = window.innerWidth <= 760;
+      const props = { x: k * step * spread, y: a * 22 * spread, rotation: k * 7 * spread, zIndex: 20 - a, autoAlpha: narrow && a >= 2 ? 0 : 1 };
       if (animate) gsap.to(c, { ...props, duration: 0.8, ease: EASE }); else gsap.set(c, props);
     });
     cap.textContent = caps[cur];
