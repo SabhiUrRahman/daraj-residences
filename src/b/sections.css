@@ -243,7 +243,7 @@
   .stack { height: 480px; }
   .eclipse { height: auto; max-height: none; min-height: 0; container-type: inline-size; padding-bottom: 24px; }
   .eclipse__ring { width: 86cqw; top: calc(44px + 43cqw); }
-  .eclipse__tower { left: 0; top: 24px; width: 100%; height: calc(86cqw + 60px); object-fit: cover; object-position: 50% 0; translate: none; transform: none; }
+  .eclipse__tower { left: 0; top: 24px; width: 100%; height: calc(86cqw + 60px); object-fit: cover; object-position: 39% 0; translate: none; transform: none; }
   .eclipse__word { font-size: 44px; top: calc(44px + 86cqw - 40px); letter-spacing: .3em; padding-left: .3em; }
   .eclipse__copy { position: relative; top: auto; padding-top: calc(44px + 86cqw + 40px); }
   .eclipse__title { font-size: 24px; }
