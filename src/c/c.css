@@ -136,6 +136,16 @@
   .cfoot__send { top: 4px; }
 }
 
+/* ===== Hero ===== */
+/* the zoom dives into the facade of the tower, not the sky beside it */
+.page-c .live__street { transform-origin: 94% 48%; }
+/* passing the glass: the light fills the frame and the title is etched in ink on it */
+.page-c .live__flare { background: radial-gradient(130% 110% at 55% 48%, rgba(228, 244, 255, .97) 0%, rgba(228, 244, 255, .9) 50%, rgba(228, 244, 255, .55) 100%); }
+.page-c .live__glass-title .mono { color: rgba(14, 26, 36, .7); }
+.page-c .live__glass-title .h-word { color: var(--ink); text-shadow: none; }
+/* two rooms in the index, so Book a viewing sits just above it */
+@media (min-width: 1025px) { .page-c .live__cta { bottom: calc(clamp(56px, 7vw, 92px) + 137px); } }
+
 /* ===== Portrait screens: the hero photo fills the card, like the desktop hero ===== */
 @media (max-width: 760px), (orientation: portrait) and (max-width: 1100px) {
   .page-c .live__card { background: #8ba5c4; }
@@ -143,6 +153,7 @@
   .page-c .live__word { right: auto; left: 21.6%; top: 39%; font-size: 7.6cqw; }
   /* the info card sits low, like the desktop hero, so the word stays clear in the sky */
   .page-c .live__info { top: auto; bottom: 52px; }
+  .page-c .live__street { transform-origin: 52% 74%; }
   /* a soft zenith shade keeps the light nav readable over the pale sky */
   .page-c .live__street::after { content: ''; position: absolute; inset: 0 0 auto; height: 200px; background: linear-gradient(180deg, rgba(11, 22, 36, .42), rgba(11, 22, 36, 0)); pointer-events: none; }
 }

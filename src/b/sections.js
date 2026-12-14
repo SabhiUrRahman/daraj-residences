@@ -39,7 +39,7 @@ export function liveHero({ nav, lenis } = {}) {
   // entrance
   if (!REDUCED) {
     gsap.timeline({ defaults: { ease: EASE } })
-      .from(q('.live__canvas'), { scale: 1.12, duration: 2.2 }, 0)
+      .from(q('.live__canvas'), { scale: 1.12, duration: 2.2, clearProps: 'all' }, 0) // hand the position back to CSS so resizing keeps the framing
       .from(word, { yPercent: 55, opacity: 0, duration: 1.3, stagger: 0.09 }, 0.25)
       .from([info, hint], { y: 40, opacity: 0, duration: 0.9, stagger: 0.12 }, 0.9)
       .fromTo(nav, { y: -24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, clearProps: 'transform,opacity,visibility' }, 0.7);

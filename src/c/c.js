@@ -38,10 +38,10 @@ architecture();
 
 /* ---------- Residences: the night scan; nav and menu links jump to a type ---------- */
 (() => {
-  // five types, as in the nav: 1 bed, 2 bed, 3 bed, duplex, penthouse
+  // five types, as in the nav: 1 bed, 2 bed, 3 bed, duplex, penthouse (Level 34 reads as 3 Bedroom, like Residence 3402 in the hero)
   const zones = [
     { max: 24, type: '1 Bedroom', beds: '1', area: '78–96 m²', view: 'Garden and Creek', price: 'AED 2.4M', zone: 'the garden residences.' },
-    { max: 40, type: '2 Bedroom', beds: '2', area: '118–142 m²', view: 'Creek', price: 'AED 3.9M', zone: 'the Creek residences.' },
+    { max: 33, type: '2 Bedroom', beds: '2', area: '118–142 m²', view: 'Creek', price: 'AED 3.9M', zone: 'the Creek residences.' },
     { max: 52, type: '3 Bedroom', beds: '3 + maid', area: '198–226 m²', view: 'Creek and skyline', price: 'AED 7.9M', zone: 'the sky residences.' },
     { max: 55, type: 'Duplex', beds: '4', area: '260–290 m²', view: 'Skyline', price: 'AED 11.5M', zone: 'the duplexes.' },
     { max: 62, type: 'Sky Penthouse', beds: '4 + pool', area: '410 m²', view: 'Full skyline', price: 'On request', zone: 'the penthouses.' },
