@@ -1,0 +1,163 @@
+// Shared motion system: Lenis smooth scroll, smooth anchors, scroll reveals,
+// split-line headings, image reveals, counters, nav auto-hide.
+// Timing follows the studio standard: hovers 300-500 ms (CSS), reveals 600-800 ms,
+// stagger 100-150 ms, custom cubic-bezier curves only (no linear).
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SplitText } from 'gsap/SplitText';
+import { CustomEase } from 'gsap/CustomEase';
+import Lenis from 'lenis';
+
+gsap.registerPlugin(ScrollTrigger, SplitText, CustomEase);
+
+export { gsap, ScrollTrigger, SplitText };
+export const EASE = CustomEase.create('daraj', '0.22, 1, 0.36, 1');
+export const EASE_IO = CustomEase.create('darajInOut', '0.65, 0, 0.35, 1');
+export const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+document.documentElement.classList.add('js');
+
+export function initLenis() {
+  if (REDUCED) return null;
+  const lenis = new Lenis({ duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 4), smoothWheel: true, wheelMultiplier: 0.95 });
+  lenis.on('scroll', ScrollTrigger.update);
+  window.__lenis = lenis; // handy for QA from the console
+  gsap.ticker.add((t) => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+  return lenis;
+}
+
+// Smooth scroll for every in-page link (nav, footer, CTAs).
+export function smoothAnchors(lenis) {
+  document.querySelectorAll('a[href^="#"]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href');
+      if (!id || id.length < 2) return;
+      const target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      if (lenis) lenis.scrollTo(target, { duration: 1.6, easing: (t) => (t < 0.5 ? 16 * t ** 5 : 1 - Math.pow(-2 * t + 2, 5) / 2) });
+      else target.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth' });
+    });
+  });
+}
+
+// Nav hides on the way down and returns on the way up; active link follows the section.
+export function navBehaviour(nav, sections) {
+  if (!nav) return;
+  let last = 0;
+  ScrollTrigger.create({
+    start: 0, end: 'max',
+    onUpdate: (self) => {
+      const y = self.scroll();
+      nav.classList.toggle('is-hidden', y > 200 && y > last);
+      nav.classList.toggle('is-solid', y > 120);
+      last = y;
+    },
+  });
+  sections.forEach(({ el, link, theme }) => {
+    if (!el) return;
+    ScrollTrigger.create({
+      trigger: el, start: 'top 45%', end: 'bottom 45%',
+      onToggle: (self) => {
+        if (link) link.classList.toggle('is-active', self.isActive);
+        if (self.isActive && theme) { nav.classList.toggle('nav--light', theme === 'light'); nav.classList.toggle('nav--dark', theme === 'dark'); }
+      },
+    });
+  });
+}
+
+// Headings: split into lines and slide each line up out of a mask.
+export function splitHeadings(root = document) {
+  root.querySelectorAll('[data-split]').forEach((el) => {
+    if (REDUCED) return;
+    const split = SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 'line' });
+    gsap.from(split.lines, {
+      yPercent: 110, duration: 0.8, ease: EASE, stagger: 0.12,
+      scrollTrigger: { trigger: el, start: 'top 86%', once: true },
+    });
+  });
+}
+
+// Generic content: fade + rise, staggered in batches as they enter.
+export function reveals() {
+  if (REDUCED) return;
+  ScrollTrigger.batch('[data-reveal]', {
+    start: 'top 90%', once: true,
+    onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 0.75, ease: EASE, stagger: 0.12, overwrite: true }),
+  });
+}
+
+// Images: open the frame (clip-path) while the photo settles from a gentle zoom.
+export function imageReveals(root = document) {
+  root.querySelectorAll('[data-reveal-img]').forEach((el) => {
+    if (REDUCED) return;
+    const img = el.querySelector('img');
+    const cs = getComputedStyle(el);
+    const r = [cs.borderTopLeftRadius, cs.borderTopRightRadius, cs.borderBottomRightRadius, cs.borderBottomLeftRadius].join(' ');
+    const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 85%', once: true } });
+    tl.fromTo(el, { clipPath: `inset(10% 6% 10% 6% round ${r})` }, { clipPath: `inset(0% 0% 0% 0% round ${r})`, duration: 1.1, ease: EASE_IO, clearProps: 'clipPath' });
+    if (img) tl.fromTo(img, { scale: 1.16 }, { scale: 1, duration: 1.4, ease: EASE }, 0);
+  });
+}
+
+// Numbers count up once when they enter: data-count="248" data-suffix=" m" data-prefix="AED ".
+export function counters(root = document) {
+  root.querySelectorAll('[data-count]').forEach((el) => {
+    const end = parseFloat(el.dataset.count);
+    const dec = (el.dataset.count.split('.')[1] || '').length;
+    const pre = el.dataset.prefix || '';
+    const suf = el.dataset.suffix || '';
+    const fmt = (v) => pre + v.toFixed(dec).replace(/\B(?=(\d{3})+(?!\d))/g, el.dataset.sep || '') + suf;
+    if (REDUCED) { el.textContent = fmt(end); return; }
+    const o = { v: 0 };
+    el.textContent = fmt(0);
+    gsap.to(o, { v: end, duration: 1.6, ease: EASE, onUpdate: () => (el.textContent = fmt(o.v)), scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
+  });
+}
+
+// SVG line drawing (stroke-dashoffset), scrubbed or once.
+export function drawLines(svg, { scrub = false, trigger, start = 'top 75%', end = 'bottom 60%', stagger = 0.01 } = {}) {
+  if (!svg) return;
+  const paths = svg.querySelectorAll('[data-draw]');
+  paths.forEach((p) => {
+    const len = p.getTotalLength ? p.getTotalLength() : 1000;
+    p.style.strokeDasharray = `${len}`;
+    p.style.strokeDashoffset = REDUCED ? '0' : `${len}`;
+  });
+  if (REDUCED) return;
+  gsap.to(paths, {
+    strokeDashoffset: 0, ease: scrub ? 'none' : EASE_IO, duration: scrub ? 1 : 1.6, stagger,
+    scrollTrigger: { trigger: trigger || svg, start, end, scrub: scrub ? 0.6 : false, once: !scrub },
+  });
+}
+
+export function setYear() {
+  document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
+}
+
+// Simple glass form: no backend in the concept; show a confirmation.
+export function conceptForms() {
+  document.querySelectorAll('form[data-concept]').forEach((f) => {
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const done = f.querySelector('[data-done]');
+      if (done) { done.hidden = false; gsap.fromTo(done, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, ease: EASE }); }
+      f.querySelector('button[type="submit"]').textContent = 'Request sent';
+    });
+  });
+}
+
+export function initCommon({ nav, sections = [] } = {}) {
+  const lenis = initLenis();
+  smoothAnchors(lenis);
+  navBehaviour(nav, sections);
+  splitHeadings();
+  reveals();
+  imageReveals();
+  counters();
+  conceptForms();
+  setYear();
+  window.addEventListener('load', () => ScrollTrigger.refresh());
+  return lenis;
+}

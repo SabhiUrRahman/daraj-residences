@@ -1,0 +1,19 @@
+/* Cyanotype map styles (shared by both variants). */
+.map__svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.map__creek { fill: none; stroke: var(--mist); stroke-width: 84; stroke-linecap: round; }
+.map__centre { fill: none; stroke: var(--cyan); stroke-opacity: .5; stroke-width: 1; stroke-dasharray: 6 6; }
+.map__road { fill: none; stroke: var(--cyan); stroke-opacity: .22; stroke-width: 1.5; }
+.map__leg { fill: none; stroke: var(--cyan); stroke-opacity: .55; stroke-width: 1; }
+.map__dot { fill: var(--cyan); transition: r 400ms var(--ease); }
+.map__name { font: 500 13px var(--f-sans); fill: var(--cyan); }
+.map__min { font: 500 11px var(--f-mono); fill: var(--cyan); fill-opacity: .7; }
+.map__creek-label { font: 500 11px var(--f-mono); fill: var(--cyan); fill-opacity: .6; }
+.map__dest { transition: opacity 400ms var(--ease); }
+.map__dest.is-on .map__dot { r: 9; }
+.map__dest.is-on .map__leg { stroke-opacity: 1; stroke-width: 2; }
+.map__halo { fill: var(--cyan); fill-opacity: .12; transform-box: fill-box; transform-origin: center; animation: mapPulse 2.8s var(--ease-io) infinite; }
+.map__halo--2 { fill-opacity: .2; animation-delay: .6s; }
+.map__pin { fill: var(--cyan); stroke: var(--paper); stroke-width: 3; }
+.map__tag rect { fill: var(--cyan); }
+.map__tag text { font: 500 11px var(--f-mono); letter-spacing: .12em; fill: var(--paper); }
+@keyframes mapPulse { 0% { transform: scale(.6); opacity: 1; } 100% { transform: scale(1.6); opacity: 0; } }
