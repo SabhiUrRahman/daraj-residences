@@ -17,3 +17,13 @@
 .map__tag rect { fill: var(--cyan); }
 .map__tag text { font: 500 11px var(--f-mono); letter-spacing: .12em; fill: var(--paper); }
 @keyframes mapPulse { 0% { transform: scale(.6); opacity: 1; } 100% { transform: scale(1.6); opacity: 0; } }
+/* small screens: map.js sets --mk so text and markers stay readable */
+.map__svg { --mk: 1; }
+.map__svg.is-small .map__name, .map__svg.is-small .map__min, .map__svg.is-small .map__tag { scale: var(--mk); }
+.map__svg.is-small .map__name, .map__svg.is-small .map__min { paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+.map__svg.is-small .map__dest--right text { text-anchor: end; translate: calc(-24px * var(--mk)) 0; }
+.map__svg.is-small .map__dot, .map__svg.is-small .map__pin, .map__svg.is-small .map__halo { transform-box: fill-box; transform-origin: center; scale: var(--mk); }
+.map__svg.is-small .map__leg { stroke-width: calc(1px * var(--mk)); }
+.map__svg.is-small .map__road { stroke-width: calc(1.5px * var(--mk)); }
+.map__svg.is-small .map__centre { stroke-width: calc(1px * var(--mk)); }
+.map__svg.is-small .map__creek-label { display: none; }

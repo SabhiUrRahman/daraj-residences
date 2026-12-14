@@ -35,7 +35,7 @@
 .rc__plan rect, .rc__plan path { fill: none; stroke: var(--ice); stroke-opacity: .55; stroke-width: 1.2; vector-effect: non-scaling-stroke; transition: stroke 500ms var(--ease-io), stroke-opacity 500ms var(--ease-io); }
 .rc__text { display: grid; gap: 4px; }
 .rc__text .mono { color: var(--ice); opacity: .8; }
-.res .scan__types .rc__text b { font-weight: 300; font-size: clamp(22px, 1.8vw, 26px); line-height: 1.08; }
+.res .scan__types .rc__text b { font-weight: 300; font-size: clamp(22px, 1.8vw, 26px); line-height: 1.08; word-spacing: .08em; }
 .res .scan__level { bottom: 248px; }
 .res .scan__num { font-size: min(14vw, 26vh); }
 .res .scan__card { top: auto; bottom: 248px; translate: none; }
@@ -107,6 +107,10 @@
   .page-c .live__card { background: #8ba5c4; }
   .page-c .live__canvas { top: 0; bottom: 0; left: 0; width: auto; height: 100%; translate: -20.5% 0; -webkit-mask-image: none; mask-image: none; }
   .page-c .live__word { right: auto; left: 21.6%; top: 39%; font-size: 7.6cqw; }
+  /* the info card sits low, like the desktop hero, so the word stays clear in the sky */
+  .page-c .live__info { top: auto; bottom: 52px; }
+  /* a soft zenith shade keeps the light nav readable over the pale sky */
+  .page-c .live__street::after { content: ''; position: absolute; inset: 0 0 auto; height: 200px; background: linear-gradient(180deg, rgba(11, 22, 36, .42), rgba(11, 22, 36, 0)); pointer-events: none; }
 }
 
 /* ===== Tablet ===== */
@@ -128,6 +132,8 @@
   .rc__text small { display: none; }
   .res .scan__types .rc__text b { font-size: 20px; }
   .res .scan__card, .res .scan__level { bottom: 214px; }
+  /* map: drawn at its own proportions, no empty bands above and below */
+  .page-c .mapcard__map { height: auto; aspect-ratio: 900 / 840; max-height: 75svh; }
 }
 
 /* ===== Phones ===== */
@@ -158,6 +164,39 @@
   .page-c .amen__list button b { font-size: 22px; line-height: 1.15; }
   .page-c .obento__plan .own__seg { flex: none; min-height: 0; display: flex; align-items: center; gap: 16px; padding: 14px 18px; }
   .page-c .obento__plan .own__seg b { flex: none; min-width: 72px; font-size: 30px; }
+
+  /* hero rooms: the room name fits the card */
+  .page-c .live__roomtitle { font-size: 13.4cqw; min-width: 0; }
+
+
+  /* residences: title below the nav, level under it, compact type cards */
+  .page-c .res .scan__head { top: 92px; }
+  .page-c .res .scan__title { font-size: 28px; }
+  .page-c .res .scan__level { top: 180px; }
+  .page-c .res .scan__num { font-size: 76px; }
+  .page-c .res .scan__line2 { font-size: 18px; max-width: 300px; }
+  .page-c .res .scan__types { padding-top: 24px; padding-bottom: 16px; }
+  .page-c .res .scan__types button { grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; row-gap: 0; align-items: center; padding: 12px 14px 14px; border-radius: 14px; }
+  .page-c .res .scan__types .rc__text { display: contents; }
+  .page-c .res .scan__types .rc__plan { grid-column: 2; grid-row: 1; }
+  .page-c .res .scan__types .rc__plan svg { width: 34px; }
+  .page-c .res .scan__types .rc__text .mono { grid-column: 1; grid-row: 1; }
+  .page-c .res .scan__types .rc__text b { grid-column: 1 / -1; margin-top: 10px; font-size: 19px; white-space: nowrap; }
+  .page-c .res .scan__types .rc__text em { grid-column: 1 / -1; margin-top: 4px; }
+  .page-c .res .scan__card { bottom: var(--types-h, 232px); }
+
+  /* amenities: the photo sits above the list, so a tap shows its picture */
+  .page-c .amen__copy { display: contents; }
+  .page-c .amen__title { grid-column: 1 / -1; margin-bottom: 32px; }
+  .page-c .amen__preview { order: 1; grid-column: 1 / -1; margin: 0 0 24px; aspect-ratio: auto; height: 340px; border-radius: 50vw 50vw 16px 16px; }
+  .page-c .amen__list { order: 2; grid-column: 1 / -1; }
+}
+/* short phone screens: keep the level, the card and the type cards apart */
+@media (max-width: 760px) and (max-height: 720px) {
+  .page-c .res .scan__line2 { display: none; }
+}
+@media (max-width: 760px) and (max-height: 660px) {
+  .page-c .res .scan__card { display: none; }
 }
 .page-c .mapcard { padding-inline: calc(var(--pad) - var(--inset)); }
 

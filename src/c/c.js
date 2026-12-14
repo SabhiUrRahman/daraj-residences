@@ -37,6 +37,13 @@ architecture();
 (() => {
   const TYPE_TO_JUMP = [0.08, 0.35, 0.62, 0.91, 0.97]; // 1 bed, 2 bed, 3 bed, duplex, penthouse
   const scan = scanA({ lenis });
+  // phones: the level card sits just above the type cards, whatever their height
+  const types = document.querySelector('.res .scan__types');
+  if (types) {
+    const setH = () => types.parentElement.style.setProperty('--types-h', `${types.offsetHeight + 12}px`);
+    setH();
+    new ResizeObserver(setH).observe(types);
+  }
   document.addEventListener('daraj:select', (e) => {
     setTimeout(() => scan && scan.jump(TYPE_TO_JUMP[e.detail] ?? 0.5), 60);
   });

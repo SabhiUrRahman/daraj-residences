@@ -189,6 +189,7 @@ button.pill:active, a.pill:active { scale: .96; }
 .menu__plus::after { rotate: 90deg; }
 .menu__group > button[aria-expanded="true"] .menu__plus::after { rotate: 0deg; }
 .menu__sub { display: grid; gap: 4px; padding: 10px 0 18px 36px; overflow: hidden; }
+.menu__sub[hidden] { display: none; }
 .menu__sub a { padding: 8px 0; font-size: 17px; color: rgba(242, 243, 243, .78); }
 .menu__foot { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .menu__foot .mono { width: 100%; margin: 8px 0 0; color: var(--muted); }
