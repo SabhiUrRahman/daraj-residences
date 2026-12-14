@@ -80,7 +80,8 @@ em, .it { font-style: italic; }
 .arr i + i { position: absolute; inset: 0; transform: translateX(-120%); }
 .btn--ice { --bg: var(--ice); --fg: var(--mid); --hover: #ffffff; --hover-fg: var(--mid); }
 .btn--pearl { --bg: var(--pearl); --fg: var(--ink); --hover: var(--ink); --hover-fg: var(--pearl); }
-.btn--ghost { --bg: transparent; --fg: currentColor; box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 45%, transparent); --hover: currentColor; }
+.btn--ghost { --bg: transparent; --fg: currentColor; --hover: var(--pearl); --hover-fg: var(--mid); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 45%, transparent); }
+.btn--ghost.on-light { --hover: var(--ink); --hover-fg: var(--pearl); }
 
 /* round icon buttons (prev / next) */
 .ibtn { --ib: var(--ink); --ibf: var(--pearl); position: relative; display: inline-grid; place-items: center; overflow: hidden; isolation: isolate; transition: color 450ms var(--ease-io), border-color 450ms var(--ease-io), scale 200ms var(--ease); }
@@ -106,8 +107,7 @@ button.pill:active, a.pill:active { scale: .96; }
   .btn:hover .btn__row span { transform: translateY(-100%); }
   .btn:hover .arr i { transform: translateX(120%); }
   .btn:hover .arr i + i { transform: translateX(0); }
-  .btn--ghost:hover { color: var(--mid); }
-  .btn--ghost.on-light:hover { color: var(--pearl); }
+  .btn--ghost:hover { color: var(--hover-fg); }
   .ibtn:hover { color: var(--ibf); border-color: var(--ib); }
   .ibtn:hover::before { transform: scale(1); }
   .ibtn:hover .arr i { transform: translateX(calc(120% * var(--d, 1))); }
