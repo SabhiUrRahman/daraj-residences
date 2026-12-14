@@ -4,6 +4,7 @@
 .land__label { margin: 0; color: var(--slate); }
 .land__title { margin: 0; font-size: clamp(44px, 6vw, 88px); }
 .land__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
+.land__card--wide { grid-column: 1 / -1; aspect-ratio: 21 / 8; }
 .land__card { position: relative; display: block; aspect-ratio: 16 / 11; border-radius: var(--radius); overflow: hidden; color: var(--pearl); background: var(--ink); }
 .land__card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .land__card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5, 8, 13, 0) 35%, rgba(5, 8, 13, .8)); }
@@ -11,6 +12,12 @@
 .land__meta b { font-size: clamp(32px, 3.3vw, 48px); font-weight: 300; line-height: 1; }
 .land__meta > span:not(.mono):not(.btn) { max-width: 420px; font-size: 15px; opacity: .85; }
 .land__meta .btn { margin-top: 10px; }
-.land__card:hover .btn { transform: translateY(-2px); }
+@media (hover: hover) and (pointer: fine) {
+  .land__card:hover .btn { translate: 0 -2px; color: var(--pearl); }
+  .land__card:hover .btn::before { transform: translate(-50%, -50%) scale(1); }
+  .land__card:hover .btn__row span { transform: translateY(-100%); }
+  .land__card:hover .arr i { transform: translateX(120%); }
+  .land__card:hover .arr i + i { transform: translateX(0); }
+}
 .land .disclaimer { margin: 0; color: var(--slate); }
-@media (max-width: 760px) { .land__grid { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .land__grid { grid-template-columns: 1fr; } .land__card--wide { aspect-ratio: 16 / 11; } }

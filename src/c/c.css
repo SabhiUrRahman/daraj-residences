@@ -1,0 +1,119 @@
+@import '../shared/base.css';
+@import '../shared/map.css';
+@import '../a/sections.css';
+@import '../b/sections.css';
+
+/* Variant C: Variant A's story told in Variant B's framed cards. */
+.page-c { background: var(--pearl); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Variant A sections become framed rounded cards, like the B sections around them */
+.cframe { margin: 0 var(--inset) var(--inset); border-radius: var(--radius); overflow: clip; }
+
+/* ===== Residences: Variant A's night scan; the type tabs are cards ===== */
+.res .scan__types { gap: 16px; padding-top: 48px; padding-bottom: 24px; }
+.res .scan__types button { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 20px; align-items: center; padding: 14px; border: 1px solid rgba(255, 255, 255, .12); border-radius: 18px; background: rgba(255, 255, 255, .05); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); color: var(--pearl); text-align: left; transition: background 500ms var(--ease-io), color 500ms var(--ease-io), border-color 500ms var(--ease-io), translate var(--t-hover) var(--ease), scale 200ms var(--ease); }
+.res .scan__types button:active { scale: .98; }
+.rc__plan { display: grid; place-items: center; height: 124px; border-radius: 12px; background: rgba(255, 255, 255, .04); transition: background 500ms var(--ease-io); }
+.rc__plan svg { width: 76%; height: auto; overflow: visible; }
+.rc__plan rect, .rc__plan path { fill: none; stroke: var(--ice); stroke-opacity: .55; stroke-width: 1.2; vector-effect: non-scaling-stroke; transition: stroke 500ms var(--ease-io), stroke-opacity 500ms var(--ease-io); }
+.rc__text { display: grid; gap: 4px; }
+.rc__text .mono { color: var(--ice); opacity: .8; }
+.res .scan__types .rc__text b { font-weight: 300; font-size: clamp(22px, 1.8vw, 26px); line-height: 1.08; }
+.res .scan__level { bottom: 248px; }
+.res .scan__num { font-size: min(14vw, 26vh); }
+.res .scan__card { top: auto; bottom: 248px; translate: none; }
+.rc__text small { margin-top: 8px; font-size: 13px; color: var(--muted); }
+.rc__text em { font-style: normal; font-weight: 500; font-size: 13px; color: var(--ice); }
+.res .scan__types button.is-on { background: var(--pearl); border-color: var(--pearl); color: var(--ink); }
+.res .scan__types button.is-on .rc__plan { background: #dfe7ee; }
+.res .scan__types button.is-on .rc__plan rect, .res .scan__types button.is-on .rc__plan path { stroke: var(--cyan); stroke-opacity: .85; }
+.res .scan__types button.is-on .mono, .res .scan__types button.is-on em { color: var(--cyan); }
+.res .scan__types button.is-on small { color: var(--slate); }
+@media (hover: hover) and (pointer: fine) {
+  .res .scan__types button:not(.is-on):hover { translate: 0 -4px; border-color: rgba(207, 239, 255, .45); background: rgba(255, 255, 255, .08); }
+}
+
+/* ===== Ownership bento: B layout, A content ===== */
+.obento { display: grid; gap: 16px; }
+.obento__row { display: grid; gap: 16px; }
+.obento__row--1 { grid-template-columns: 433fr 959fr; min-height: 300px; }
+.obento__row--2 { grid-template-columns: 959fr 433fr; min-height: 456px; }
+.obento__plan { background: var(--ink); color: var(--pearl); display: grid; align-content: start; }
+.obento__plan .mono { color: var(--muted); }
+.obento__ratio { margin: 10px 0 auto; font-size: clamp(36px, 3.3vw, 48px); }
+.obento__plan .own__plan { margin-top: 32px; }
+.obento__facts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.obento__fact { background: #fff; display: grid; align-content: space-between; gap: 12px; min-height: 220px; }
+.obento__fact b { font-weight: 300; font-size: clamp(32px, 2.8vw, 40px); line-height: 1; }
+.obento__fact p:last-child { margin: 0; font-size: 15px; line-height: 1.45; color: var(--slate); max-width: 360px; }
+.obento__side { display: grid; grid-template-rows: 280fr 160fr; gap: 16px; }
+.obento__side .tile--tower { min-height: 0; }
+
+/* ===== Crown stays put while the 100vh footer slides up over it ===== */
+.cend { position: relative; }
+.cend > #crown { position: sticky; top: var(--crown-top, 0px); z-index: 0; }
+.cend .eclipse { transform-origin: 50% 100%; }
+.cend__shade { position: absolute; inset: 0; z-index: 5; background: #05080d; opacity: 0; pointer-events: none; }
+
+.cfoot { position: relative; z-index: 1; display: flex; flex-direction: column; min-height: 100svh; padding: clamp(72px, 6.1vw, 88px) var(--pad) 0; overflow: hidden; border-radius: var(--radius) var(--radius) 0 0; background: var(--mid); color: var(--pearl); }
+.cfoot__glow { position: absolute; right: -10%; top: -45%; width: 62vw; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(207, 239, 255, .12), rgba(207, 239, 255, 0)); pointer-events: none; }
+.cfoot__top { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 416px); gap: var(--gap); align-items: start; }
+.cfoot__label { margin: 0; color: var(--ice); }
+.cfoot__title { margin: 18px 0 32px; font-size: clamp(52px, 6.7vw, 96px); line-height: .96; letter-spacing: -.01em; }
+.cfoot__btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.cfoot__btns .btn { padding: 1em 1.7em; }
+.cfoot__btns .btn--ghost { color: var(--pearl); }
+.cfoot__brochure { padding: 28px; border-radius: 20px; background: rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .1); }
+.cfoot__brochure .mono { margin: 0 0 12px; color: var(--ice); }
+.cfoot__btitle { margin: 0 0 10px; font-size: clamp(26px, 2.1vw, 30px); line-height: 1.07; }
+.cfoot__sub { margin: 0 0 24px; font-size: 14px; color: var(--muted); }
+.cfoot__field { position: relative; display: block; }
+.cfoot__field input { width: 100%; height: 60px; padding: 0 64px 0 24px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .04); color: var(--pearl); font-size: 16px; transition: border-color var(--t-hover) var(--ease), background var(--t-hover) var(--ease); }
+.cfoot__field input::placeholder { color: rgba(242, 243, 243, .5); }
+.cfoot__field input:focus { outline: none; border-color: var(--ice); background: rgba(255, 255, 255, .08); }
+.cfoot__send { position: absolute; right: 8px; top: 8px; width: 44px; height: 44px; border-radius: 50%; background: var(--ice); color: var(--mid); font-size: 18px; transition: scale 200ms var(--ease), background var(--t-hover) var(--ease); }
+.cfoot__send:active { scale: .94; }
+.cfoot__send:disabled { opacity: .5; }
+.cfoot__done { margin: 14px 0 0; font-size: 13px; color: var(--ice); }
+.cfoot__cols { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin-top: clamp(40px, 4vw, 56px); padding-top: 28px; border-top: 1px solid rgba(242, 243, 243, .12); }
+.cfoot__cols .mono { margin: 0 0 10px; color: var(--muted); }
+.cfoot__cols p:last-child { margin: 0; font-size: 15px; line-height: 1.75; }
+.cfoot__word { position: relative; display: flex; justify-content: space-between; margin: auto 0 0; padding-top: clamp(16px, 2vw, 32px); overflow: hidden; font-family: var(--f-word); font-weight: 300; font-size: clamp(88px, 16.7vw, 240px); line-height: 1; }
+/* the padding keeps the J's tail inside the painted (clipped) background */
+.cfoot__word span { display: inline-block; padding: .04em .02em .24em; background: linear-gradient(180deg, #f2f3f3 15%, rgba(242, 243, 243, .16) 85%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (hover: hover) and (pointer: fine) {
+  .cfoot__send:hover { background: #fff; scale: 1.06; }
+}
+
+/* ===== Tablet ===== */
+@media (max-width: 1024px) {
+  .obento__row--1, .obento__row--2 { grid-template-columns: 1fr; }
+  .obento__side { grid-template-rows: none; grid-template-columns: 1fr 1fr; }
+  .obento__side .tile--tower { min-height: 280px; }
+  .cfoot__top { grid-template-columns: 1fr; }
+  .cfoot__cols { grid-template-columns: 1fr 1fr; row-gap: 32px; }
+  .res .scan__types button { grid-template-columns: 1fr; gap: 8px; padding: 12px; }
+  .rc__plan { height: auto; background: none; place-items: start; }
+  .rc__plan svg { width: 56px; }
+  .res .scan__types button.is-on .rc__plan { background: none; }
+  .rc__text small { display: none; }
+  .res .scan__types .rc__text b { font-size: 20px; }
+  .res .scan__card, .res .scan__level { bottom: 214px; }
+}
+
+/* ===== Phones ===== */
+@media (max-width: 760px) {
+  .cframe { margin: 0 8px 8px; border-radius: 20px; }
+  .scan.res { height: 240vh; }
+  .res .scan__card { bottom: 336px; }
+  .res .scan__level { bottom: auto; }
+  .res .scan__num { font-size: 84px; }
+  .res .scan__types { padding-top: 32px; gap: 8px; }
+  .obento__facts, .obento__side { grid-template-columns: 1fr; }
+  .obento__fact { min-height: 0; }
+  .cfoot { border-radius: 20px 20px 0 0; }
+  .cfoot__btns .btn { padding: .9em 1.4em; }
+  .cfoot__brochure { padding: 22px; }
+  .cfoot__cols { grid-template-columns: 1fr 1fr; }
+}

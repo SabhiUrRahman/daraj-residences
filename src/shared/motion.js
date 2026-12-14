@@ -7,6 +7,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import { CustomEase } from 'gsap/CustomEase';
 import Lenis from 'lenis';
+import { enhanceButtons, magnetic, cursorLabel } from './interact.js';
+import { initNav } from './nav.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText, CustomEase);
 
@@ -50,7 +52,7 @@ export function navBehaviour(nav, sections) {
     start: 0, end: 'max',
     onUpdate: (self) => {
       const y = self.scroll();
-      nav.classList.toggle('is-hidden', y > 200 && y > last);
+      nav.classList.toggle('is-hidden', y > 200 && y > last && !document.documentElement.classList.contains('menu-open') && !nav.classList.contains('dd-open'));
       nav.classList.toggle('is-solid', y > 120);
       last = y;
     },
@@ -143,13 +145,24 @@ export function conceptForms() {
       e.preventDefault();
       const done = f.querySelector('[data-done]');
       if (done) { done.hidden = false; gsap.fromTo(done, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, ease: EASE }); }
-      f.querySelector('button[type="submit"]').textContent = 'Request sent';
+      const b = f.querySelector('button[type="submit"]');
+      if (b && b.classList.contains('btn')) {
+        delete b.dataset.ready;
+        b.textContent = 'Request sent';
+        enhanceButtons(f);
+      } else if (b) {
+        b.disabled = true;
+      }
     });
   });
 }
 
 export function initCommon({ nav, sections = [] } = {}) {
   const lenis = initLenis();
+  initNav(nav, lenis);
+  enhanceButtons();
+  magnetic();
+  cursorLabel();
   smoothAnchors(lenis);
   navBehaviour(nav, sections);
   splitHeadings();

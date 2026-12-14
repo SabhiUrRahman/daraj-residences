@@ -1,10 +1,9 @@
-// Variant A — "One ascent, one day". Page-specific motion on top of the shared system.
-import { gsap, ScrollTrigger, SplitText, EASE, EASE_IO, REDUCED, initCommon } from '../shared/motion.js';
+// Variant A: "One ascent, one day".
+import { initCommon } from '../shared/motion.js';
 import { initMap } from '../shared/map.js';
+import { heroA, ideaA, architecture, scanA, insideA, amenities, ownership, crownA } from './sections.js';
 
 const $ = (s, r = document) => r.querySelector(s);
-const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-
 const nav = $('[data-nav]');
 const link = (k) => $(`[data-link="${k}"]`, nav);
 const lenis = initCommon({
@@ -22,205 +21,12 @@ const lenis = initCommon({
   ],
 });
 
-/* ---------- 01 · Hero ---------- */
-(() => {
-  const hero = $('#arrival');
-  const canvas = $('.hero__canvas', hero);
-  const letters = $$('.hero__word span', hero);
-  const intro = $('.hero__intro', hero);
-  if (REDUCED) return;
-  const tl = gsap.timeline({ defaults: { ease: EASE } });
-  tl.from(canvas, { scale: 1.12, duration: 2.2 }, 0)
-    .from(letters, { yPercent: 55, opacity: 0, duration: 1.3, stagger: 0.09 }, 0.25)
-    .from(intro, { y: 40, opacity: 0, duration: 0.9 }, 0.9)
-    .fromTo(nav, { y: -24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, clearProps: 'transform,opacity,visibility' }, 0.7);
-  // scroll: the word opens around the tower, the city settles back
-  const out = gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.6 } });
-  out.to(letters.slice(0, 2), { xPercent: -28, ease: 'none' }, 0)
-    .to(letters.slice(2), { xPercent: 22, ease: 'none' }, 0)
-    .to(canvas, { scale: 1.08, ease: 'none' }, 0)
-    .to(intro, { y: -40, opacity: 0, ease: 'none' }, 0);
-})();
-
-/* ---------- 02 · The idea ---------- */
-(() => {
-  const stage = $('.idea__stage');
-  if (!stage || REDUCED) return;
-  const tl = gsap.timeline({ scrollTrigger: { trigger: stage, start: 'top 92%', end: 'center 55%', scrub: 0.7 } });
-  tl.fromTo('.idea__arch', { scale: 0.78, borderRadius: '999px 999px 999px 999px' }, { scale: 1, borderRadius: '999px 999px 0px 0px', ease: 'none' }, 0)
-    .fromTo('.idea__arch img', { scale: 1.3 }, { scale: 1, ease: 'none' }, 0);
-  $$('[data-slide]', stage).forEach((s, i) => {
-    tl.fromTo(s, { xPercent: 40 * Number(s.dataset.slide), opacity: 0 }, { xPercent: 0, opacity: 1, ease: 'none' }, 0.05 * (i % 2));
-  });
-})();
-
-/* ---------- 03 · Location ---------- */
+heroA({ nav });
+ideaA();
 initMap($('[data-loc]'));
-
-/* ---------- 04 · Architecture: Almas Tower elevation, drawn with the scroll ---------- */
-(() => {
-  const host = $('[data-drawing]');
-  if (!host) return;
-  const P = (d, o = 1, w = 1.2) => `<path data-draw class="dwg-line" d="${d}" stroke-width="${w}" stroke-opacity="${o}"/>`;
-  let s = '';
-  s += P('M 751 776 L 751 219 C 772 204 798 194 822 190 L 844 189 L 844 776', 0.95, 1.3);
-  s += P('M 822 190 L 822 776', 0.7, 1);
-  s += P('M 824 189 L 828 150 L 832 189', 0.95, 1.1);
-  s += P('M 828 150 L 828 116', 0.9, 1);
-  s += P('M 751 312 C 740 307 728 304 717 304 L 717 766 L 751 766', 0.9, 1.2);
-  for (let y = 226; y <= 770; y += 9) s += P(`M 751 ${y} L 822 ${y}`, 0.45, 0.8);
-  for (const x of [723, 729, 735, 741, 747]) s += P(`M ${x} ${308 + (x - 717) * 0.2} L ${x} 766`, 0.32, 0.7);
-  for (let y = 330; y <= 760; y += 36) s += P(`M 717 ${y} L 751 ${y}`, 0.32, 0.7);
-  s += P('M 680 776 L 880 776 L 880 798 L 680 798 Z', 0.9, 1);
-  s += P('M 600 798 L 990 798', 1, 2);
-  for (let x = 606; x < 984; x += 12) s += P(`M ${x} 802 L ${x + 9} 813`, 0.35, 1);
-  s += P('M 990 116 L 990 798', 0.8, 1);
-  s += P('M 984 122 L 996 110 M 984 804 L 996 792', 1, 1);
-  const marks = [['+248.0', 'Crown · L62', 150, 826], ['+212.4', 'Sky pool · L61', 232, 751], ['+142.0', 'Sky residences · L34', 430, 717], ['+64.8', 'Garden · L04', 660, 717], ['±0.00', 'Arrival · L00', 798, 680]];
-  let t = '';
-  for (const [lv, lab, y, edge] of marks) {
-    s += P(`M 560 ${y} L ${edge - 6} ${y}`, 0.35, 1);
-    t += `<g data-fade><text class="dwg-text" x="470" y="${y - 6}">▽ ${lv}</text><text class="dwg-sub" x="470" y="${y + 12}">${lab}</text></g>`;
-  }
-  for (const [n, y] of [[1, 300], [2, 480], [3, 680]]) t += `<g data-fade><circle cx="844" cy="${y}" r="11" fill="#f3f4f1" stroke="#17325e"/><text class="dwg-text" x="844" y="${y + 4}" text-anchor="middle">${n}</text></g>`;
-  t += `<g data-fade><text class="dwg-text" x="1004" y="457" transform="rotate(90 1004 457)" letter-spacing="1">248.00 m</text><text class="dwg-sub" x="990" y="836" text-anchor="end">≈ ≈ ≈ ≈ ≈  Dubai Creek</text></g>`;
-  host.innerHTML = `<svg viewBox="440 100 600 760" role="img" aria-label="Elevation drawing of the tower with level markers">${s}${t}</svg>`;
-  const svg = host.querySelector('svg');
-  const paths = $$('[data-draw]', svg);
-  paths.forEach((p) => { const l = p.getTotalLength(); p.style.strokeDasharray = l; p.style.strokeDashoffset = REDUCED ? 0 : l; });
-  if (REDUCED) return;
-  gsap.set($$('[data-fade]', svg), { opacity: 0 });
-  const tl = gsap.timeline({ scrollTrigger: { trigger: '#architecture', start: 'top 70%', end: 'center 45%', scrub: 0.8 } });
-  tl.to(paths, { strokeDashoffset: 0, ease: 'none', stagger: 0.004, duration: 0.5 }, 0)
-    .to($$('[data-fade]', svg), { opacity: 1, ease: 'none', stagger: 0.04, duration: 0.15 }, 0.35);
-})();
-
-/* ---------- 05 · Residences: pinned night scan ---------- */
-(() => {
-  const scan = $('[data-scan]');
-  if (!scan) return;
-  const pin = $('.scan__pin', scan);
-  const canvas = $('.scan__canvas', scan);
-  const lit = $('.scan__lit', scan);
-  const marker = $('[data-scan-marker]', scan);
-  const tabs = $$('.scan__types button', scan);
-  const el = (k) => $(`[data-scan-${k}]`, scan);
-  const zones = [
-    { max: 24, type: '1 Bedroom', beds: '1', area: '78–96 m²', view: 'Garden and Creek', price: 'AED 2.4M', zone: 'the garden residences.' },
-    { max: 40, type: '2 Bedroom', beds: '2', area: '118–142 m²', view: 'Creek', price: 'AED 3.9M', zone: 'the Creek residences.' },
-    { max: 55, type: '3 Bedroom', beds: '3 + maid', area: '198–226 m²', view: 'Creek and skyline', price: 'AED 7.9M', zone: 'the sky residences.' },
-    { max: 62, type: 'Sky Penthouse', beds: '4 + pool', area: '410 m²', view: 'Full skyline', price: 'On request', zone: 'the penthouses.' },
-  ];
-  let zi = -1;
-  const update = (p) => {
-    const scanPct = 88 - p * 74; // line rises from 88% to 14% of the screen
-    pin.style.setProperty('--scan', `${scanPct}%`);
-    const pr = pin.getBoundingClientRect(), cr = canvas.getBoundingClientRect();
-    const lineY = pr.top + (pr.height * scanPct) / 100;
-    lit.style.clipPath = `inset(${Math.max(0, ((lineY - cr.top) / cr.height) * 100)}% 0 0 0)`;
-    const lvl = Math.round(12 + p * 46);
-    el('num').textContent = String(lvl).padStart(2, '0');
-    el('level').textContent = lvl;
-    marker.parentElement.style.setProperty('--rp', 1 - (lvl / 62));
-    const z = zones.findIndex((q) => lvl <= q.max);
-    el('label').textContent = `Level ${lvl} · ${zones[z].type}`;
-    if (z !== zi) {
-      zi = z;
-      const q = zones[z];
-      el('beds').textContent = q.beds; el('area').textContent = q.area; el('view').textContent = q.view; el('price').textContent = q.price; el('zone').textContent = q.zone;
-      tabs.forEach((t, i) => t.classList.toggle('is-on', i === z));
-      if (!REDUCED) gsap.fromTo('.scan__card dl, .scan__line2', { opacity: 0.2, y: 6 }, { opacity: 1, y: 0, duration: 0.5, ease: EASE });
-    }
-  };
-  update(0);
-  const st = ScrollTrigger.create({ trigger: scan, start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: (self) => update(self.progress), onRefresh: (self) => update(self.progress) });
-  tabs.forEach((t) => t.addEventListener('click', () => {
-    const y = st.start + (st.end - st.start) * Number(t.dataset.jump);
-    if (lenis) lenis.scrollTo(y, { duration: 1.6 }); else window.scrollTo({ top: y, behavior: 'smooth' });
-  }));
-})();
-
-/* ---------- 06 · Inside: slab bands ---------- */
-(() => {
-  const sec = $('[data-inside]');
-  if (!sec) return;
-  const host = $('[data-bands]', sec);
-  const src = $('.inside__src', sec).getAttribute('src');
-  const N = 11;
-  const bands = [];
-  for (let k = 0; k < N; k++) {
-    const b = document.createElement('div');
-    b.className = 'inside__band';
-    b.style.backgroundImage = `url("${src}")`;
-    host.appendChild(b);
-    bands.push(b);
-  }
-  const layout = () => {
-    const W = sec.clientWidth, H = sec.clientHeight, A = 2000 / 1333;
-    const cw = Math.max(W, H * A), ch = cw / A, ox = (W - cw) / 2, oy = (H - ch) / 2;
-    const bh = H / N;
-    bands.forEach((b, k) => {
-      const t = k / (N - 1);
-      const wPct = 100 - Math.abs(Math.sin(t * Math.PI * 1.3 + 0.4)) * 18;
-      const w = (W * wPct) / 100;
-      const x = (W - w) / 2 + Math.sin(k * 0.9) * W * 0.028;
-      const y = k * bh + 3;
-      Object.assign(b.style, { left: `${x}px`, top: `${y}px`, width: `${w}px`, height: `${bh - 6}px`, backgroundSize: `${cw}px ${ch}px`, backgroundPosition: `${ox - x}px ${oy - y}px` });
-    });
-  };
-  layout();
-  window.addEventListener('resize', layout);
-  if (!REDUCED) {
-    gsap.fromTo(bands, { xPercent: (i) => (i % 2 ? 26 : -26), opacity: 0.15 }, {
-      xPercent: 0, opacity: 1, ease: 'none', stagger: 0.02,
-      scrollTrigger: { trigger: sec, start: 'top 90%', end: 'top 10%', scrub: 0.7 },
-    });
-  }
-  $$('[data-tod]', sec).forEach((b) => b.addEventListener('click', () => {
-    $$('[data-tod]', sec).forEach((x) => x.classList.toggle('is-on', x === b));
-    sec.classList.toggle('is-night', b.dataset.tod === 'night');
-  }));
-})();
-
-/* ---------- 07 · Amenities: list drives the arch preview ---------- */
-(() => {
-  const sec = $('#amenities');
-  if (!sec) return;
-  const imgs = $$('.amen__preview img', sec);
-  const title = $('[data-amen-title]', sec), text = $('[data-amen-text]', sec);
-  const cap = [
-    ['Infinity sky pool', '244 m above the Creek · open sunrise to midnight · residents only'],
-    ['Residents’ majlis', 'A long table for twenty, with the Creek beyond'],
-    ['Spa and hammam', 'Steam, stone and a cold plunge on Level 5'],
-    ['Podium garden', 'Shaded paths and water courts on Level 4'],
-    ['Private cinema', 'Twelve seats, booked from the residents’ app'],
-    ['Creek-side marina', 'Berths for day boats at the foot of the tower'],
-  ];
-  const set = (i) => {
-    $$('[data-amen]', sec).forEach((b) => b.classList.toggle('is-on', Number(b.dataset.amen) === i));
-    imgs.forEach((im, k) => im.classList.toggle('is-on', k === i));
-    title.textContent = cap[i][0]; text.textContent = cap[i][1];
-    if (!REDUCED) gsap.fromTo([title, text], { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: EASE, stagger: 0.08 });
-  };
-  $$('[data-amen]', sec).forEach((b) => {
-    b.addEventListener('mouseenter', () => set(Number(b.dataset.amen)));
-    b.addEventListener('focus', () => set(Number(b.dataset.amen)));
-    b.addEventListener('click', () => set(Number(b.dataset.amen)));
-  });
-})();
-
-/* ---------- 08 · Ownership: plan bar grows in three steps ---------- */
-(() => {
-  if (REDUCED) return;
-  gsap.from('.own__seg', { scaleX: 0, opacity: 0, duration: 0.8, ease: EASE_IO, stagger: 0.14, scrollTrigger: { trigger: '.own__plan', start: 'top 88%', once: true } });
-})();
-
-/* ---------- 09 · Crown ---------- */
-(() => {
-  const word = $('.crown__word');
-  if (!word) return;
-  const split = SplitText.create(word, { type: 'chars' });
-  if (REDUCED) return;
-  gsap.from(split.chars, { yPercent: 60, opacity: 0, duration: 1.2, ease: EASE, stagger: 0.1, scrollTrigger: { trigger: '#crown', start: 'top 70%', once: true } });
-  gsap.fromTo('.crown__img', { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '#crown', start: 'top bottom', end: 'bottom bottom', scrub: 0.6 } });
-})();
+architecture();
+scanA({ lenis });
+insideA();
+amenities();
+ownership();
+crownA();
