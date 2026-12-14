@@ -87,7 +87,7 @@
 
 .cfoot { position: relative; z-index: 1; display: flex; flex-direction: column; min-height: 100svh; padding: clamp(72px, 6.1vw, 88px) var(--pad) 0; overflow: hidden; border-radius: var(--radius) var(--radius) 0 0; background: var(--mid); color: var(--pearl); }
 .cfoot__glow { position: absolute; right: -10%; top: -45%; width: 62vw; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(207, 239, 255, .12), rgba(207, 239, 255, 0)); pointer-events: none; }
-.cfoot__top { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 416px); gap: var(--gap); align-items: start; }
+.cfoot__top { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 416px); gap: var(--gap); align-items: start; margin-bottom: clamp(40px, 4vw, 56px); }
 .cfoot__label { margin: 0; color: var(--ice); }
 .cfoot__title { margin: 18px 0 32px; font-size: clamp(52px, 6.7vw, 96px); line-height: .96; letter-spacing: -.01em; }
 .cfoot__btns { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -105,14 +105,33 @@
 .cfoot__send:active { scale: .94; }
 .cfoot__send:disabled { opacity: .5; }
 .cfoot__done { margin: 14px 0 0; font-size: 13px; color: var(--ice); }
-.cfoot__cols { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin-top: clamp(40px, 4vw, 56px); padding-top: 28px; border-top: 1px solid rgba(242, 243, 243, .12); }
+/* Visit and Explore share the lead's width; Ownership sits under the brochure */
+.cfoot__cols { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 416px); gap: var(--gap); margin-top: auto; padding-top: 28px; border-top: 1px solid rgba(242, 243, 243, .12); }
 .cfoot__cols .mono { margin: 0 0 10px; color: var(--muted); }
 .cfoot__cols p:last-child { margin: 0; font-size: 15px; line-height: 1.75; }
-.cfoot__word { position: relative; display: flex; justify-content: space-between; margin: auto 0 0; padding-top: clamp(16px, 2vw, 32px); overflow: hidden; font-family: var(--f-word); font-weight: 300; font-size: clamp(88px, 16.7vw, 240px); line-height: 1; }
+.cfoot__word { position: relative; display: flex; justify-content: space-between; margin: 0; padding-top: clamp(16px, 2vw, 32px); overflow: hidden; font-family: var(--f-word); font-weight: 300; font-size: clamp(88px, 16.7vw, 240px); line-height: 1; }
 /* the padding keeps the J's tail inside the painted (clipped) background */
 .cfoot__word span { display: inline-block; padding: .04em .02em .24em; background: linear-gradient(180deg, #f2f3f3 15%, rgba(242, 243, 243, .16) 85%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 @media (hover: hover) and (pointer: fine) {
   .cfoot__send:hover { background: #fff; scale: 1.06; }
+}
+
+/* short laptop screens: a tighter footer so it still fits one screen */
+@media (min-width: 1025px) and (max-height: 820px) {
+  .cfoot { padding-top: 64px; }
+  .cfoot__title { margin: 14px 0 24px; font-size: min(6.7vw, 11vh); }
+  .cfoot__top { margin-bottom: 32px; }
+  .cfoot__cols { padding-top: 20px; }
+  .cfoot__cols p:last-child { line-height: 1.6; }
+}
+@media (min-width: 1025px) and (max-height: 700px) {
+  .cfoot { padding-top: 56px; }
+  .cfoot__top { margin-bottom: 28px; }
+  .cfoot__brochure { padding: 22px; }
+  .cfoot__sub { display: none; }
+  .cfoot__btitle { margin-bottom: 18px; }
+  .cfoot__field input { height: 52px; }
+  .cfoot__send { top: 4px; }
 }
 
 /* ===== Portrait screens: the hero photo fills the card, like the desktop hero ===== */
@@ -126,6 +145,11 @@
   .page-c .live__street::after { content: ''; position: absolute; inset: 0 0 auto; height: 200px; background: linear-gradient(180deg, rgba(11, 22, 36, .42), rgba(11, 22, 36, 0)); pointer-events: none; }
 }
 
+/* portrait tablets: a larger wordmark anchors the tall footer */
+@media (min-width: 761px) and (max-width: 1100px) and (orientation: portrait) {
+  .cfoot__word { font-size: 21vw; }
+}
+
 /* ===== Tablet ===== */
 @media (max-width: 1024px) {
   /* touch: every control at least 44 px tall; hotspot labels only on hover screens */
@@ -137,7 +161,7 @@
   .obento__side { grid-template-rows: none; grid-template-columns: 1fr 1fr; }
   .obento__side .tile--tower { min-height: 280px; }
   .cfoot__top { grid-template-columns: 1fr; }
-  .cfoot__cols { grid-template-columns: 1fr 1fr; row-gap: 32px; }
+  .cfoot__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 32px; }
   .res .scan__types button { grid-template-columns: 1fr; gap: 8px; padding: 12px; }
   .rc__plan { height: auto; background: none; place-items: start; }
   .rc__plan svg { width: 56px; height: auto; }
@@ -166,6 +190,7 @@
   .cfoot__btns .btn { padding: .9em 1.4em; }
   .cfoot__brochure { padding: 22px; }
   .cfoot__cols { grid-template-columns: 1fr 1fr; }
+  .cfoot__cols > div:last-child { grid-column: 1 / -1; }
 }
 
 /* ===== Phones: detail pass ===== */

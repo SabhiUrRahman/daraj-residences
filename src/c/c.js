@@ -68,8 +68,20 @@ eclipse();
   const crown = $('#crown'), foot = $('[data-cfoot]');
   if (!crown || !foot) return;
   const setTop = () => crown.style.setProperty('--crown-top', `${Math.min(0, window.innerHeight - crown.offsetHeight)}px`);
-  setTop();
-  window.addEventListener('resize', setTop);
+  // the wordmark takes the height that is left, so the footer is exactly one screen tall
+  const word = $('.cfoot__word', foot), cols = $('.cfoot__cols', foot), top = $('.cfoot__top', foot);
+  const fitWord = () => {
+    word.style.fontSize = '';
+    const cs = getComputedStyle(word), max = parseFloat(cs.fontSize);
+    const used = top.offsetTop + top.offsetHeight + parseFloat(getComputedStyle(top).marginBottom) + cols.offsetHeight;
+    const fs = (window.innerHeight - used - parseFloat(cs.paddingTop)) / 1.28; // letters are 1.28em tall with their padding
+    if (fs < max && fs >= 96) word.style.fontSize = `${fs}px`;
+  };
+  const layout = () => { fitWord(); setTop(); };
+  layout();
+  window.addEventListener('resize', layout);
+  foot.addEventListener('submit', () => setTimeout(layout, 50)); // the thank-you line adds height
+  document.fonts.ready.then(() => { layout(); ScrollTrigger.refresh(); });
   if (REDUCED) return;
   const card = $('.eclipse', crown), shade = $('.cend__shade', crown);
   gsap.timeline({ scrollTrigger: { trigger: foot, start: 'top bottom', end: 'top top', scrub: true } })
