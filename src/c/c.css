@@ -35,6 +35,8 @@
 
 /* Variant A sections become framed rounded cards, like the B sections around them */
 .cframe { margin: 0 var(--inset) var(--inset); border-radius: var(--radius); overflow: clip; }
+/* content inside a framed card keeps the page's 64 px edge (the card already sits 16 px in) */
+.page-c .cframe.wrap, .page-c .cframe .wrap { padding-inline: calc(var(--pad) - var(--inset)); }
 
 /* ===== Residences: Variant A's night scan; the type tabs are cards ===== */
 .res .scan__types { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; padding-top: 48px; padding-bottom: 24px; }

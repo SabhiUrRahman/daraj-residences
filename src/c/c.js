@@ -9,19 +9,22 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
 const nav = $('[data-nav]');
 const link = (k) => $(`[data-link="${k}"]`, nav);
+const trig = (k) => $(`[data-dd="${k}"] .nav__trigger`, nav);
 const lenis = initCommon({
   nav,
+  themeLine: '56px', // the nav's own height on screen
   sections: [
     { el: $('#arrival'), theme: 'light' },
-    { el: $('#idea'), theme: 'dark' },
-    { el: $('#descent'), theme: 'dark' },
-    { el: $('#location'), link: link('location'), theme: 'dark' },
-    { el: $('#architecture'), theme: 'dark' },
-    { el: $('#residences'), theme: 'light' },
+    { el: $('#idea'), link: trig('tower'), theme: 'dark' },
+    { el: $('#descent'), link: trig('tower'), theme: 'dark' },
+    { el: $('[data-dive]'), theme: 'light' },
+    { el: $('#location'), link: trig('tower'), theme: 'dark' },
+    { el: $('#architecture'), link: trig('tower'), theme: 'dark' },
+    { el: $('#residences'), link: trig('res'), theme: 'light' },
     { el: $('#inside'), link: link('inside'), theme: 'light' },
     { el: $('#amenities'), link: link('amenities'), theme: 'light' },
     { el: $('#life'), theme: 'dark' },
-    { el: $('#ownership'), theme: 'dark' },
+    { el: $('#ownership'), link: link('ownership'), theme: 'dark' },
     { el: $('#crown'), theme: 'light' },
     { el: $('[data-cfoot]'), theme: 'light' },
   ],

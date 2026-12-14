@@ -126,7 +126,7 @@ button.pill:active, a.pill:active { scale: .96; }
 .glass-dark { background: rgba(5, 8, 13, .55); border: 1px solid rgba(255, 255, 255, .14); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
 
 /* ---------- nav ---------- */
-.nav { position: fixed; z-index: 50; top: calc(var(--inset) + 18px); left: calc(var(--inset) + var(--pad) - 16px); right: calc(var(--inset) + var(--pad) - 16px); display: flex; align-items: center; justify-content: space-between; gap: 24px; pointer-events: none; transition: transform 600ms var(--ease), opacity 600ms var(--ease); }
+.nav { position: fixed; z-index: 50; top: calc(var(--inset) + 18px); left: var(--pad); right: var(--pad); display: flex; align-items: center; justify-content: space-between; gap: 24px; pointer-events: none; transition: transform 600ms var(--ease), opacity 600ms var(--ease); }
 .nav > * { pointer-events: auto; }
 .nav::before { content: ''; position: absolute; inset: -7px -10px; z-index: -1; border-radius: 999px; border: 1px solid transparent; pointer-events: none; transition: background 500ms var(--ease), border-color 500ms var(--ease), backdrop-filter 500ms var(--ease); }
 .nav.is-solid::before { -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); }
@@ -136,15 +136,20 @@ button.pill:active, a.pill:active { scale: .96; }
 .nav__logo { display: flex; align-items: baseline; gap: 10px; font-family: var(--f-serif); font-weight: 300; font-size: 18px; letter-spacing: .3em; }
 .nav__logo .ar { letter-spacing: 0; font-size: 19px; }
 .nav__links { display: flex; gap: 4px; padding: 4px; border-radius: 999px; }
-.nav__links { position: relative; align-items: center; }
+/* the links sit on the page's centre line, whatever the logo and button widths */
+.nav__links { position: absolute; left: 50%; top: 50%; translate: -50% -50%; align-items: center; transition: background 500ms var(--ease), border-color 500ms var(--ease); }
 .nav__links > a, .nav__trigger { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 500; line-height: 1.2; transition: background var(--t-hover) var(--ease), color var(--t-hover) var(--ease); }
-.nav__links a.is-active { background: rgba(255, 255, 255, .18); }
+.nav__links a.is-active, .nav__trigger.is-active { background: rgba(255, 255, 255, .18); }
 .nav__hl { position: absolute; left: 0; top: 4px; bottom: 4px; width: 0; border-radius: 999px; background: rgba(255, 255, 255, .18); opacity: 0; pointer-events: none; }
 .nav__chev { display: inline-block; width: 7px; height: 7px; margin-top: -3px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; rotate: 45deg; transition: rotate 450ms var(--ease-io), margin 450ms var(--ease-io); }
 .nav__trigger[aria-expanded="true"] .nav__chev { rotate: 225deg; margin-top: 3px; }
 @media (hover: hover) and (pointer: fine) { .nav__links:not(.has-hl) > a:hover { background: rgba(255, 255, 255, .18); } }
 .nav--dark { color: var(--ink); }
-.nav--dark .nav__links a.is-active, .nav--dark .nav__hl { background: rgba(14, 26, 36, .08); }
+.nav--dark .nav__links a.is-active, .nav--dark .nav__trigger.is-active, .nav--dark .nav__hl { background: rgba(14, 26, 36, .08); }
+.nav--dark .nav__links.glass { background: rgba(14, 26, 36, .03); border-color: rgba(14, 26, 36, .1); }
+/* Enquire: pearl on dark sections, ink on light ones */
+.nav__cta { transition: translate var(--t-hover) var(--ease), scale 200ms var(--ease), box-shadow var(--t-hover) var(--ease), color 450ms var(--ease-io), background-color 500ms var(--ease); }
+.nav--dark .nav__cta { --bg: var(--ink); --fg: var(--pearl); --hover: var(--cyan); --hover-fg: var(--pearl); }
 .nav--light { color: var(--pearl); }
 
 /* desktop dropdown panel (morphs between menus) */
@@ -154,10 +159,10 @@ button.pill:active, a.pill:active { scale: .96; }
 .dd__link { display: grid; align-items: center; gap: 14px; padding: 10px; border-radius: 16px; transition: background var(--t-hover) var(--ease); }
 .dd__link .mono { color: var(--ice); opacity: .8; }
 .dd__name { display: block; font-family: var(--f-word); font-weight: 300; font-size: 24px; line-height: 1.05; }
-.dd__sub { display: block; font-size: 12.5px; color: rgba(242, 243, 243, .62); }
+.dd__sub { display: block; margin-top: 4px; font-size: 12.5px; line-height: 1.4; color: rgba(242, 243, 243, .62); text-wrap: pretty; }
 .dd--tower { width: 600px; }
 .dd--tower .dd__grid { grid-template-columns: repeat(3, 1fr); }
-.dd--tower .dd__link { grid-template-columns: 1fr; align-items: start; }
+.dd--tower .dd__link { grid-template-columns: 1fr; align-items: start; align-content: start; }
 .dd__thumb { aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; }
 .dd__thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease); }
 .dd--res { width: 660px; display: grid; grid-template-columns: 1fr 230px; gap: 14px; }
@@ -191,11 +196,13 @@ button.pill:active, a.pill:active { scale: .96; }
 .menu__sub { display: grid; gap: 4px; padding: 10px 0 18px 36px; overflow: hidden; }
 .menu__sub[hidden] { display: none; }
 .menu__sub a { padding: 8px 0; font-size: 17px; color: rgba(242, 243, 243, .78); }
+.menu__meta { font-size: 14px; color: var(--ice); opacity: .75; }
 .menu__foot { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .menu__foot .mono { width: 100%; margin: 8px 0 0; color: var(--muted); }
 .menu-open .nav { transform: none !important; opacity: 1 !important; color: var(--pearl); }
 .menu-open .nav::before { background: transparent !important; border-color: transparent !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 .menu-open .nav .nav__burger { background: rgba(255, 255, 255, .14); }
+.menu-open .nav .nav__cta { --bg: var(--pearl); --fg: var(--ink); --hover: var(--ink); --hover-fg: var(--pearl); }
 
 /* ---------- section heads (one pattern for every section) ---------- */
 .head { padding-top: clamp(64px, 6.7vw, 96px); padding-bottom: clamp(32px, 3.9vw, 56px); }
@@ -222,6 +229,7 @@ button.pill:active, a.pill:active { scale: .96; }
   .head__text { grid-column: 1 / span 10; margin-top: 16px; }
   .nav__links, .nav__panel { display: none; }
   .nav__burger { display: grid; }
+  .nav { gap: 10px; }
   .nav > .btn { margin-left: auto; }
 }
 @media (max-width: 640px) {

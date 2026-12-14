@@ -160,7 +160,8 @@ function mobileMenu(nav, lenis) {
       const sub = [...nav.querySelectorAll(`[data-dd-content="${k}"] a`)].map((a) => {
         const t = (a.querySelector('[data-dd-label]') || a).textContent.trim();
         const sel = a.dataset.select !== undefined ? ` data-select="${a.dataset.select}"` : '';
-        return `<a href="${a.getAttribute('href')}"${sel}>${t}</a>`;
+        const price = a.querySelector('.dd__price')?.textContent.trim();
+        return `<a href="${a.getAttribute('href')}"${sel}>${t}${price ? `<span class="menu__meta"> · ${price}</span>` : ''}</a>`;
       }).join('');
       list += `<div class="menu__group" data-mi><button class="menu__link" aria-expanded="false">${num()}${label}<span class="menu__plus" aria-hidden="true"></span></button><div class="menu__sub" hidden>${sub}</div></div>`;
     }

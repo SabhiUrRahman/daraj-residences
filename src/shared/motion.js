@@ -45,8 +45,9 @@ export function smoothAnchors(lenis) {
   });
 }
 
-// Nav hides on the way down and returns on the way up; active link follows the section.
-export function navBehaviour(nav, sections) {
+// Nav hides on the way down and returns on the way up; active link follows the section;
+// the nav colour follows what is under it (themeLine), the innermost region winning.
+export function navBehaviour(nav, sections, { themeLine = '45%' } = {}) {
   if (!nav) return;
   let last = 0;
   ScrollTrigger.create({
@@ -58,16 +59,37 @@ export function navBehaviour(nav, sections) {
       last = y;
     },
   });
-  sections.forEach(({ el, link, theme }) => {
-    if (!el) return;
-    ScrollTrigger.create({
+  // a link (or dropdown trigger) stays on while any of its sections is under the reading line
+  const byLink = new Map();
+  sections.forEach(({ el, link }) => {
+    if (!el || !link) return;
+    if (!byLink.has(link)) byLink.set(link, []);
+    const list = byLink.get(link);
+    list.push(ScrollTrigger.create({
       trigger: el, start: 'top 45%', end: 'bottom 45%',
-      onToggle: (self) => {
-        if (link) link.classList.toggle('is-active', self.isActive);
-        if (self.isActive && theme) { nav.classList.toggle('nav--light', theme === 'light'); nav.classList.toggle('nav--dark', theme === 'dark'); }
-      },
-    });
+      onToggle: () => link.classList.toggle('is-active', list.some((st) => st.isActive)),
+    }));
   });
+  const regions = [];
+  const applyTheme = () => {
+    const on = regions.filter((r) => r.st.isActive);
+    if (!on.length) return;
+    const r = on.reduce((a, b) => (b.st.start >= a.st.start ? b : a));
+    nav.classList.toggle('nav--light', r.theme === 'light');
+    nav.classList.toggle('nav--dark', r.theme === 'dark');
+  };
+  sections.forEach(({ el, theme }) => {
+    if (!el || !theme) return;
+    regions.push({ theme, st: ScrollTrigger.create({ trigger: el, start: `top ${themeLine}`, end: `bottom ${themeLine}`, onToggle: applyTheme }) });
+  });
+  // a page opened mid-way (reload, anchor) has triggers that were active before the lists were built
+  const sync = () => {
+    applyTheme();
+    nav.classList.toggle('is-solid', window.scrollY > 120);
+    byLink.forEach((list, link) => link.classList.toggle('is-active', list.some((st) => st.isActive)));
+  };
+  sync();
+  ScrollTrigger.addEventListener('refresh', sync);
 }
 
 // Headings: split into lines and slide each line up out of a mask.
@@ -158,14 +180,14 @@ export function conceptForms() {
   });
 }
 
-export function initCommon({ nav, sections = [] } = {}) {
+export function initCommon({ nav, sections = [], themeLine } = {}) {
   const lenis = initLenis();
   initNav(nav, lenis);
   enhanceButtons();
   magnetic();
   cursorLabel();
   smoothAnchors(lenis);
-  navBehaviour(nav, sections);
+  navBehaviour(nav, sections, { themeLine });
   splitHeadings();
   reveals();
   imageReveals();
