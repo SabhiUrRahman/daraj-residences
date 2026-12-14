@@ -200,6 +200,7 @@ export function stack() {
   const cards = $$('.stack__card', box);
   const cap = $('[data-stack-cap]', box), count = $('[data-stack-count]', box);
   const caps = ['06:40 · Sunrise on the Creek', '09:00 · Sky pool, L61', '13:00 · Lunch at home', '18:30 · Living room', '19:10 · Golden hour', '21:30 · Marina lights', '22:00 · The tower'];
+  $$('.stack__card', box).forEach((c, i) => { if (c.dataset.cap) caps[i] = c.dataset.cap; }); // a page can caption its own photos
   const N = cards.length;
   let cur = 3;
   let spread = REDUCED ? 1 : 0;

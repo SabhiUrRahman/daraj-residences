@@ -201,7 +201,7 @@
 
     <section id="inside" class="cframe inside" data-inside>
       <div class="inside__bands" data-bands aria-hidden="true"></div>
-      <img class="inside__src" src="../src/img/apartment.webp" alt="" hidden />
+      <img class="inside__src" src="../src/img/inside-moon.webp" alt="" hidden />
       <div class="inside__shade" aria-hidden="true"></div>
       <div class="inside__head wrap">
         <h2 class="h-serif inside__title" data-split>Step inside <em>Residence 3402.</em></h2>
@@ -211,9 +211,9 @@
         <button class="pill is-on" data-tod="day">06:40 Day</button>
         <button class="pill" data-tod="night">21:30 Night</button>
       </div>
-      <button class="hot" style="--x:79%;--y:38%"><i></i><span>Floor-to-ceiling glass</span></button>
-      <button class="hot" style="--x:33%;--y:62%"><i></i><span>Living room · 6.2 m wide</span></button>
-      <button class="hot" style="--x:61%;--y:71%"><i></i><span>Stone and oak finishes</span></button>
+      <button class="hot" data-ix="0.33" data-iy="0.3" style="--x:33%;--y:30%"><i></i><span>Floor-to-ceiling glass</span></button>
+      <button class="hot" data-ix="0.74" data-iy="0.74" style="--x:74%;--y:74%"><i></i><span>Living room · 6.2 m wide</span></button>
+      <button class="hot" data-ix="0.52" data-iy="0.65" style="--x:52%;--y:65%"><i></i><span>Stone and oak finishes</span></button>
     </section>
 
     <section id="amenities" class="cframe amen wrap on-dark">
@@ -230,11 +230,11 @@
       </div>
       <figure class="amen__preview" data-reveal-img>
         <img class="is-on" src="../src/img/sky-pool.webp" alt="Infinity pool with the Downtown Dubai skyline" loading="lazy" />
-        <img src="../src/img/dining.webp" alt="Residents’ majlis and dining room" loading="lazy" />
-        <img src="../src/img/apartment.webp" alt="Calm lounge with soft daylight" loading="lazy" />
-        <img src="../src/img/tower-dusk.webp" alt="A tower at dusk above the podium garden" loading="lazy" />
-        <img src="../src/img/marina-night.webp" alt="Dubai Marina lights at night" loading="lazy" />
-        <img src="../src/img/creek-dusk.webp" alt="Dubai Creek at dusk" loading="lazy" />
+        <img src="../src/img/amen-majlis.webp" alt="An open-air majlis with low cushioned seating around a fire pit at night" loading="lazy" data-cap-title="Residents’ majlis" data-cap-text="Low seating around the fire, open to the night sky" />
+        <img src="../src/img/amen-hammam.webp" alt="Marble basins and brass taps in a hammam" loading="lazy" />
+        <img src="../src/img/amen-garden.webp" alt="Palms and lawns in a Dubai garden with the skyline beyond" loading="lazy" data-cap-title="Podium garden" data-cap-text="Palms, lawns and shaded paths on Level 4" />
+        <img src="../src/img/amen-cinema.webp" alt="Red leather recliners in a private cinema room" loading="lazy" />
+        <img src="../src/img/amen-abra.webp" alt="Abra boats moored on Dubai Creek at sunrise" loading="lazy" />
         <figcaption><b data-amen-title>Infinity sky pool</b><span data-amen-text>244 m above the Creek · open sunrise to midnight · residents only</span></figcaption>
       </figure>
     </section>
@@ -246,13 +246,13 @@
       </div></div>
       <div class="stack" data-stack>
         <div class="stack__deck" data-deck>
-          <figure class="stack__card"><img src="../src/img/creek-dusk-1000.webp" alt="Sunrise on Dubai Creek" loading="lazy" /></figure>
-          <figure class="stack__card"><img src="../src/img/sky-pool-800.webp" alt="Sky pool above Downtown Dubai" loading="lazy" /></figure>
-          <figure class="stack__card"><img src="../src/img/dining-1000.webp" alt="Lunch at home" loading="lazy" /></figure>
-          <figure class="stack__card"><img src="../src/img/apartment-1000.webp" alt="The living room" loading="lazy" /></figure>
-          <figure class="stack__card"><img src="../src/img/idea-arch.webp" alt="A tower at golden hour" loading="lazy" /></figure>
-          <figure class="stack__card"><img src="../src/img/marina-night-1000.webp" alt="Dubai Marina lights" loading="lazy" /></figure>
-          <figure class="stack__card"><img src="../src/img/jlt-almas.webp" alt="Towers by the lake at Jumeirah Lake Towers" loading="lazy" /></figure>
+          <figure class="stack__card" data-cap="06:40 · Sunrise on the Creek"><img src="../src/img/day-sunrise.webp" alt="Birds over Dubai Creek at sunrise" loading="lazy" /></figure>
+          <figure class="stack__card" data-cap="09:00 · Coffee by the water, Downtown"><img src="../src/img/day-downtown.webp" alt="Cafés by the canal in Downtown Dubai, morning" loading="lazy" /></figure>
+          <figure class="stack__card" data-cap="13:00 · Lunch at home"><img src="../src/img/day-lunch.webp" alt="A round dining table set for lunch by tall arched doors" loading="lazy" /></figure>
+          <figure class="stack__card" data-cap="18:30 · Living room"><img src="../src/img/day-living.webp" alt="A living room in Dubai with a corner sofa and warm cushions" loading="lazy" /></figure>
+          <figure class="stack__card" data-cap="19:10 · Golden hour at Creek Harbour"><img src="../src/img/day-golden.webp" alt="Shade pavilions at Dubai Creek Harbour with the skyline at sunset" loading="lazy" /></figure>
+          <figure class="stack__card" data-cap="21:30 · Marina lights"><img src="../src/img/marina-night-1000.webp" alt="Dubai Marina lights" loading="lazy" /></figure>
+          <figure class="stack__card" data-cap="22:00 · Downtown from above"><img src="../src/img/day-night.webp" alt="Downtown Dubai towers lit at night, seen from above" loading="lazy" /></figure>
         </div>
         <div class="stack__ui">
           <button class="stack__arrow" data-stack-prev aria-label="Previous moment">←</button>
@@ -293,7 +293,7 @@
           </div>
           <div class="obento__side">
             <figure class="tile tile--tower zoom" data-reveal data-cursor="View">
-              <img src="../src/img/hero-jlt-1200.webp" alt="Curved balconies of a Dubai tower against the sky" loading="lazy" />
+              <img src="../src/img/own-greens.webp" alt="Apartment buildings with balconies and palms in Dubai at golden hour" loading="lazy" />
               <span class="pill tile__badge">Phase 1 · now selling</span>
             </figure>
             <a class="tile tile--cta" href="#crown" data-reveal><span class="h-word">Book a private viewing</span><i aria-hidden="true">→</i></a>

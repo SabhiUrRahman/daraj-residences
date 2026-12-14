@@ -128,7 +128,8 @@ export function insideA() {
   const sec = $('[data-inside]');
   if (!sec) return;
   const host = $('[data-bands]', sec);
-  const src = $('.inside__src', sec).getAttribute('src');
+  const im = $('.inside__src', sec);
+  const src = im.getAttribute('src');
   const N = 11;
   const bands = [];
   for (let k = 0; k < N; k++) {
@@ -139,7 +140,7 @@ export function insideA() {
     bands.push(b);
   }
   const layout = () => {
-    const W = sec.clientWidth, H = sec.clientHeight, A = 2000 / 1333;
+    const W = sec.clientWidth, H = sec.clientHeight, A = im.naturalWidth ? im.naturalWidth / im.naturalHeight : 2000 / 1333;
     const cw = Math.max(W, H * A), ch = cw / A, ox = (W - cw) / 2, oy = (H - ch) / 2;
     const bh = H / N;
     bands.forEach((b, k) => {
@@ -150,8 +151,16 @@ export function insideA() {
       const y = k * bh + 3;
       Object.assign(b.style, { left: `${x}px`, top: `${y}px`, width: `${w}px`, height: `${bh - 6}px`, backgroundSize: `${cw}px ${ch}px`, backgroundPosition: `${ox - x}px ${oy - y}px` });
     });
+    // hotspots pinned to the photo (data-ix / data-iy are fractions of the image), hidden when cropped away
+    $$('.hot[data-ix]', sec).forEach((h) => {
+      const hx = ox + cw * Number(h.dataset.ix), hy = oy + ch * Number(h.dataset.iy);
+      h.style.setProperty('--x', `${hx - 13}px`);
+      h.style.setProperty('--y', `${hy - 13}px`);
+      h.hidden = hx < 24 || hx > W - 24 || hy < 24 || hy > H - 24;
+    });
   };
   layout();
+  if (!im.complete) im.addEventListener('load', layout, { once: true });
   window.addEventListener('resize', layout);
   if (!REDUCED) {
     gsap.fromTo(bands, { xPercent: (i) => (i % 2 ? 26 : -26), opacity: 0.15 }, {
@@ -179,6 +188,8 @@ export function amenities() {
     ['Private cinema', 'Twelve seats, booked from the residents’ app'],
     ['Creek-side marina', 'Berths for day boats at the foot of the tower'],
   ];
+  // a page can give its own caption per photo (data-cap-title / data-cap-text)
+  imgs.forEach((im, i) => { if (im.dataset.capTitle && cap[i]) cap[i] = [im.dataset.capTitle, im.dataset.capText || cap[i][1]]; });
   const set = (i) => {
     $$('[data-amen]', sec).forEach((b) => b.classList.toggle('is-on', Number(b.dataset.amen) === i));
     imgs.forEach((im, k) => im.classList.toggle('is-on', k === i));

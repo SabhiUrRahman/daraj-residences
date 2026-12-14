@@ -264,3 +264,6 @@
   .page-c .stack__ui { gap: 12px; }
   .page-c .stack__cap { min-width: 0; }
 }
+
+/* Inside: a hotspot whose spot is cropped away on this screen stays hidden */
+.page-c .hot[hidden] { display: none; }
