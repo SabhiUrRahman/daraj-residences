@@ -75,7 +75,7 @@ export function architecture() {
 }
 
 /* ---------- 05 · Residences: pinned night scan ---------- */
-export function scanA({ lenis, onZone } = {}) {
+export function scanA({ lenis, onZone, zones: customZones } = {}) {
   const scan = $('[data-scan]');
   if (!scan) return;
   const pin = $('.scan__pin', scan);
@@ -85,7 +85,7 @@ export function scanA({ lenis, onZone } = {}) {
   const tabs = $$('.scan__types button', scan);
   const el = (k) => $(`[data-scan-${k}]`, scan);
   const put = (k, v) => { const e = el(k); if (e) e.textContent = v; };
-  const zones = [
+  const zones = customZones || [
     { max: 24, type: '1 Bedroom', beds: '1', area: '78–96 m²', view: 'Garden and Creek', price: 'AED 2.4M', zone: 'the garden residences.' },
     { max: 40, type: '2 Bedroom', beds: '2', area: '118–142 m²', view: 'Creek', price: 'AED 3.9M', zone: 'the Creek residences.' },
     { max: 55, type: '3 Bedroom', beds: '3 + maid', area: '198–226 m²', view: 'Creek and skyline', price: 'AED 7.9M', zone: 'the sky residences.' },
