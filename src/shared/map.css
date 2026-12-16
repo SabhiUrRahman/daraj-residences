@@ -6,8 +6,8 @@
 .map__leg { fill: none; stroke: var(--cyan); stroke-opacity: .55; stroke-width: 1; }
 .map__dot { fill: var(--cyan); transition: r 400ms var(--ease); }
 .map__name { font: 500 13px var(--f-sans); fill: var(--cyan); }
-.map__min { font: 500 11px var(--f-mono); fill: var(--cyan); fill-opacity: .7; }
-.map__creek-label { font: 500 11px var(--f-mono); fill: var(--cyan); fill-opacity: .6; }
+.map__min { font: 500 12px var(--f-mono); fill: var(--cyan); fill-opacity: .7; }
+.map__creek-label { font: 500 12px var(--f-mono); fill: var(--cyan); fill-opacity: .6; }
 .map__dest { transition: opacity 400ms var(--ease); }
 .map__dest.is-on .map__dot { r: 9; }
 .map__dest.is-on .map__leg { stroke-opacity: 1; stroke-width: 2; }
@@ -15,15 +15,19 @@
 .map__halo--2 { fill-opacity: .2; animation-delay: .6s; }
 .map__pin { fill: var(--cyan); stroke: var(--paper); stroke-width: 3; }
 .map__tag rect { fill: var(--cyan); }
-.map__tag text { font: 500 11px var(--f-mono); letter-spacing: .12em; fill: var(--paper); }
+.map__tag text { font: 500 12px var(--f-mono); letter-spacing: .12em; fill: var(--paper); }
 @keyframes mapPulse { 0% { transform: scale(.6); opacity: 1; } 100% { transform: scale(1.6); opacity: 0; } }
-/* small screens: map.js sets --mk so text and markers stay readable */
-.map__svg { --mk: 1; }
-.map__svg.is-small .map__name, .map__svg.is-small .map__min, .map__svg.is-small .map__tag { scale: var(--mk); }
+/* map.js sets --tk so the labels keep their CSS size on screen however small the map is drawn,
+   and --mk so dots and the pin stay readable on small screens */
+.map__svg { --mk: 1; --tk: 1; }
+.map__name, .map__min, .map__tag, .map__creek-label { scale: var(--tk); }
 .map__svg.is-small .map__name, .map__svg.is-small .map__min { paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
-.map__svg.is-small .map__dest--right text { text-anchor: end; translate: calc(-24px * var(--mk)) 0; }
+.map__svg.is-small .map__dest--right text { text-anchor: end; translate: calc(-24px * var(--tk)) 0; }
 .map__svg.is-small .map__dot, .map__svg.is-small .map__pin, .map__svg.is-small .map__halo { transform-box: fill-box; transform-origin: center; scale: var(--mk); }
 .map__svg.is-small .map__leg { stroke-width: calc(1px * var(--mk)); }
 .map__svg.is-small .map__road { stroke-width: calc(1.5px * var(--mk)); }
 .map__svg.is-small .map__centre { stroke-width: calc(1px * var(--mk)); }
 .map__svg.is-small .map__creek-label { display: none; }
+/* phones: names one step smaller, and the DARAJ tag above the pin, clear of Dubai Design District */
+.map__svg.is-small .map__name { font-size: 12px; }
+.map__svg.is-small .map__tag { translate: 0 calc(-54px * var(--tk)); }

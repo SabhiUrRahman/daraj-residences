@@ -1,6 +1,6 @@
 // Nav: sliding hover highlight, morphing desktop dropdowns, full-screen mobile menu.
 import { gsap } from 'gsap';
-import { FINE } from './interact.js';
+import { FINE, goTo } from './interact.js';
 
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const D = (s) => (REDUCED ? 0 : s);
@@ -168,8 +168,10 @@ function mobileMenu(nav, lenis) {
   });
   const cta = nav.querySelector('.nav__cta, .btn');
   const ctaHref = cta ? cta.getAttribute('href') : '#crown';
+  // second button: the brochure when the page has one (there is no sales WhatsApp number in the concept)
+  const second = document.getElementById('brochure') ? '<a class="btn btn--ghost" href="#brochure">Get the brochure</a>' : `<a class="btn btn--ghost" href="${ctaHref}">WhatsApp us</a>`;
   menu.innerHTML = `<nav class="menu__list" aria-label="Menu">${list}</nav>
-    <div class="menu__foot" data-mi><a class="btn btn--ice" href="${ctaHref}">Book a viewing <span class="arr">→</span></a><a class="btn btn--ghost" href="${ctaHref}">WhatsApp us</a><p class="mono">Al Jaddaf Waterfront · Dubai</p></div>`;
+    <div class="menu__foot" data-mi><a class="btn btn--ice" href="${ctaHref}">Book a viewing <span class="arr">→</span></a>${second}<p class="mono">Al Jaddaf Waterfront · Dubai</p></div>`;
   document.body.appendChild(menu);
 
   let isOpen = false;
@@ -223,8 +225,7 @@ function mobileMenu(nav, lenis) {
     const sel = a.dataset.select;
     close(() => {
       if (sel !== undefined) document.dispatchEvent(new CustomEvent('daraj:select', { detail: Number(sel) }));
-      if (!target) return;
-      if (lenis) lenis.scrollTo(target, { duration: 1.4 }); else target.scrollIntoView({ behavior: 'smooth' });
+      if (target) goTo(target, lenis, { hash: a.getAttribute('href'), duration: 1.4 });
     });
   });
   // keep focus inside the open menu

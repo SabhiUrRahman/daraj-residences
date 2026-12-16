@@ -35,6 +35,18 @@ export function liveHero({ nav, lenis } = {}) {
   const roomtext = q('.live__roomtext'), index = q('.live__index'), cta = q('.live__cta'), bar = q('.live__progress i');
   const rtL = q('.rt--living'), rtD = q('.rt--dining'), chL = q('.live__chips--living'), chD = q('.live__chips--dining');
   const links = $$('.live__index a', live);
+  const soft = q('.live__soft');
+
+  // the room photos sit in the first screen, so loading="lazy" cannot hold them back:
+  // they load once the page is idle after load, or as soon as the scene starts
+  let roomsAsked = false;
+  const loadRooms = () => {
+    if (roomsAsked) return;
+    roomsAsked = true;
+    [living, dining].forEach((im) => { if (im && im.dataset.src) im.src = im.dataset.src; });
+  };
+  const idle = window.requestIdleCallback ? (f) => window.requestIdleCallback(f, { timeout: 4000 }) : (f) => setTimeout(f, 2500);
+  if (document.readyState === 'complete') idle(loadRooms); else window.addEventListener('load', () => idle(loadRooms), { once: true });
 
   // entrance
   if (!REDUCED) {
@@ -48,7 +60,8 @@ export function liveHero({ nav, lenis } = {}) {
   const tl = gsap.timeline({ defaults: { ease: 'none' }, paused: REDUCED });
   tl.to(ui, { opacity: 0, y: 24, duration: 0.08 }, 0.05)
     .to(wordBox, { opacity: 0, duration: 0.1 }, 0.08)
-    .to(street, { scale: 3, filter: 'blur(10px)', duration: 0.26 }, 0.08)
+    .to(street, { scale: 3, duration: 0.26 }, 0.08)
+    .to(soft, { opacity: 1, duration: 0.26 }, 0.08)
     .to(flare, { opacity: 1, duration: 0.06 }, 0.25)
     .fromTo(gt, { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.06 }, 0.27)
     .to(street, { opacity: 0, duration: 0.05 }, 0.33)
@@ -69,6 +82,7 @@ export function liveHero({ nav, lenis } = {}) {
     trigger: live, start: 'top top', end: 'bottom bottom', scrub: REDUCED ? false : 0.8, animation: REDUCED ? null : tl,
     onUpdate: (self) => {
       const p = self.progress;
+      if (p > 0.02) loadRooms();
       bar.style.transform = `scaleX(${p})`;
       links.forEach((a, i) => a.classList.toggle('is-on', (i === 0 && p < 0.68) || (i === 1 && p >= 0.68)));
       cta.classList.toggle('is-live', p > 0.84);
@@ -212,10 +226,13 @@ export function stack() {
       // phones: only the card and its two neighbours, so nothing is cut by the screen edge
       const narrow = window.innerWidth <= 760;
       const props = { x: k * step * spread, y: a * 22 * spread, rotation: k * 7 * spread, zIndex: 20 - a, autoAlpha: narrow && a >= 2 ? 0 : 1 };
+      c.classList.toggle('is-front', k === 0); // the front card has nothing to click
       if (animate) gsap.to(c, { ...props, duration: 0.8, ease: EASE }); else gsap.set(c, props);
     });
-    cap.textContent = caps[cur];
-    count.textContent = `${String(cur + 1).padStart(2, '0')} / ${String(N).padStart(2, '0')}`;
+    // only when it changes: the caption is a live region and layout runs on every scroll frame
+    const n = `${String(cur + 1).padStart(2, '0')} / ${String(N).padStart(2, '0')}`;
+    if (cap.textContent !== caps[cur]) cap.textContent = caps[cur];
+    if (count.textContent !== n) count.textContent = n;
   };
   layout(false);
   if (!REDUCED) {

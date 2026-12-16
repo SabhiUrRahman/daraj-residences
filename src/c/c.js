@@ -3,9 +3,16 @@ import { gsap, ScrollTrigger, EASE, REDUCED, initCommon } from '../shared/motion
 import { initMap } from '../shared/map.js';
 import { ideaA, architecture, scanA, insideA, amenities, ownership } from '../a/sections.js';
 import { liveHero, dive, stack, eclipse } from '../b/sections.js';
+import roomLiving from '../img/apartment.webp';
+import roomDining from '../img/dining.webp';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+// The hero room photos load late (liveHero sets src from data-src once the page is idle);
+// their built URLs come from these imports.
+$('.live__room--living').dataset.src = roomLiving;
+$('.live__room--dining').dataset.src = roomDining;
 
 const nav = $('[data-nav]');
 const link = (k) => $(`[data-link="${k}"]`, nav);

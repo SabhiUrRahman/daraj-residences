@@ -4,8 +4,22 @@ import { gsap } from 'gsap';
 
 export const FINE = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const IN_OUT = (t) => (t < 0.5 ? 16 * t ** 5 : 1 - Math.pow(-2 * t + 2, 5) / 2);
 
-const chars = (text, hidden) => {
+// Go to an in-page target the way a link should: scroll there, put it in the address
+// (so Back returns to where the reader was) and move keyboard focus to it, so the next
+// Tab continues from the target instead of jumping back to the nav.
+export function goTo(target, lenis, { hash, duration = 1.6, focus = true } = {}) {
+  if (!target) return;
+  if (hash && location.hash !== hash) history.pushState(null, '', hash);
+  if (lenis) lenis.scrollTo(target, { duration, easing: IN_OUT });
+  else target.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth' });
+  if (!focus) return;
+  if (!target.hasAttribute('tabindex')) { target.setAttribute('tabindex', '-1'); target.dataset.anchorTarget = ''; }
+  target.focus({ preventScroll: true });
+}
+
+const chars =(text, hidden) => {
   const row = document.createElement('span');
   row.className = 'btn__row';
   if (hidden) row.setAttribute('aria-hidden', 'true');

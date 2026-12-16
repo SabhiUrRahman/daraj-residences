@@ -23,7 +23,7 @@ export function mapSVG() {
   return `<svg class="map__svg" viewBox="540 100 900 840" role="img" aria-label="Map: Daraj on the Al Jaddaf waterfront with drive times">
     <path d="M 640 140 C 820 220 880 400 1000 470 C 1120 540 1260 600 1440 820" class="map__creek"/>
     <path data-draw d="M 640 140 C 820 220 880 400 1000 470 C 1120 540 1260 600 1440 820" class="map__centre"/>
-    <text x="1180" y="690" class="map__creek-label" transform="rotate(-28 1180 690)">D U B A I   C R E E K</text>
+    <text x="1180" y="690" class="map__creek-label" style="transform-origin:1180px 690px;rotate:-28deg">D U B A I   C R E E K</text>
     ${roads.map((d) => `<path data-draw d="${d}" class="map__road"/>`).join('')}
     ${legs}
     <circle cx="${DX}" cy="${DY}" r="35" class="map__halo"/>
@@ -39,11 +39,13 @@ export function initMap(root) {
   if (!holder) return;
   holder.innerHTML = mapSVG();
   const svg = holder.querySelector('svg');
-  // small screens: labels, dots and the pin keep a readable size while the map scales down
+  // labels keep their CSS size on screen; on small screens dots and the pin stay readable too
   const fit = () => {
     const s = Math.min(svg.clientWidth / 900, svg.clientHeight / 840);
     const mk = s > 0 && s < 0.7 ? 0.9 / s : 1;
+    const tk = s > 0 && s < 1 ? 1 / s : 1;
     svg.style.setProperty('--mk', mk.toFixed(3));
+    svg.style.setProperty('--tk', tk.toFixed(3));
     svg.classList.toggle('is-small', mk > 1);
   };
   fit();

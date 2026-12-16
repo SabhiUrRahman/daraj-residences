@@ -56,15 +56,23 @@ export function architecture() {
   s += P('M 990 116 L 990 798', 0.8, 1);
   s += P('M 984 122 L 996 110 M 984 804 L 996 792', 1, 1);
   const marks = [['+248.0', 'Crown · L62', 150, 826], ['+212.4', 'Sky pool · L61', 232, 751], ['+142.0', 'Sky residences · L34', 430, 717], ['+64.8', 'Garden · L04', 660, 717], ['±0.00', 'Arrival · L00', 798, 680]];
+  // labels grow around their anchor (--tk) so they keep their CSS size on screen when the drawing is scaled down
+  const T = (x, y, inner) => `<g class="dwg-t" style="transform-origin:${x}px ${y}px">${inner}</g>`;
   let t = '';
   for (const [lv, lab, y, edge] of marks) {
     s += P(`M 560 ${y} L ${edge - 6} ${y}`, 0.35, 1);
-    t += `<g data-fade><text class="dwg-text" x="470" y="${y - 6}">▽ ${lv}</text><text class="dwg-sub" x="470" y="${y + 12}">${lab}</text></g>`;
+    t += `<g data-fade>${T(470, y, `<text class="dwg-text" x="470" y="${y - 6}">▽ ${lv}</text><text class="dwg-sub" x="470" y="${y + 12}">${lab}</text>`)}</g>`;
   }
-  for (const [n, y] of [[1, 300], [2, 480], [3, 680]]) t += `<g data-fade><circle cx="844" cy="${y}" r="11" fill="#f3f4f1" stroke="#17325e"/><text class="dwg-text" x="844" y="${y + 4}" text-anchor="middle">${n}</text></g>`;
-  t += `<g data-fade><text class="dwg-text" x="1004" y="457" transform="rotate(90 1004 457)" letter-spacing="1">248.00 m</text><text class="dwg-sub" x="990" y="836" text-anchor="end">≈ ≈ ≈ ≈ ≈  Dubai Creek</text></g>`;
+  for (const [n, y] of [[1, 300], [2, 480], [3, 680]]) t += `<g data-fade>${T(844, y, `<circle cx="844" cy="${y}" r="11" fill="#f3f4f1" stroke="#17325e"/><text class="dwg-text" x="844" y="${y + 4}" text-anchor="middle">${n}</text>`)}</g>`;
+  t += `<g data-fade>${T(1004, 457, '<text class="dwg-text" x="1004" y="457" transform="rotate(90 1004 457)" letter-spacing="1">248.00 m</text>')}${T(990, 836, '<text class="dwg-sub" x="990" y="836" text-anchor="end">≈ ≈ ≈ ≈ ≈  Dubai Creek</text>')}</g>`;
   host.innerHTML = `<svg viewBox="440 100 600 760" role="img" aria-label="Elevation drawing of the tower with level markers">${s}${t}</svg>`;
   const svg = host.querySelector('svg');
+  const fit = () => {
+    const k = Math.min(svg.clientWidth / 600, svg.clientHeight / 760);
+    svg.style.setProperty('--tk', (k > 0 && k < 1 ? 1 / k : 1).toFixed(3));
+  };
+  fit();
+  new ResizeObserver(fit).observe(svg);
   const paths = $$('[data-draw]', svg);
   paths.forEach((p) => { const l = p.getTotalLength(); p.style.strokeDasharray = l; p.style.strokeDashoffset = REDUCED ? 0 : l; });
   if (REDUCED) return;
@@ -109,7 +117,7 @@ export function scanA({ lenis, onZone, zones: customZones } = {}) {
       if (onZone) onZone(z);
       const q = zones[z];
       put('beds', q.beds); put('area', q.area); put('view', q.view); put('price', q.price); put('zone', q.zone);
-      tabs.forEach((t, i) => t.classList.toggle('is-on', i === z));
+      tabs.forEach((t, i) => { t.classList.toggle('is-on', i === z); t.setAttribute('aria-current', String(i === z)); });
       if (!REDUCED) gsap.fromTo('.scan__card dl, .scan__line2', { opacity: 0.2, y: 6 }, { opacity: 1, y: 0, duration: 0.5, ease: EASE });
     }
   };
@@ -169,7 +177,7 @@ export function insideA() {
     });
   }
   $$('[data-tod]', sec).forEach((b) => b.addEventListener('click', () => {
-    $$('[data-tod]', sec).forEach((x) => x.classList.toggle('is-on', x === b));
+    $$('[data-tod]', sec).forEach((x) => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
     sec.classList.toggle('is-night', b.dataset.tod === 'night');
   }));
 }
@@ -191,7 +199,7 @@ export function amenities() {
   // a page can give its own caption per photo (data-cap-title / data-cap-text)
   imgs.forEach((im, i) => { if (im.dataset.capTitle && cap[i]) cap[i] = [im.dataset.capTitle, im.dataset.capText || cap[i][1]]; });
   const set = (i) => {
-    $$('[data-amen]', sec).forEach((b) => b.classList.toggle('is-on', Number(b.dataset.amen) === i));
+    $$('[data-amen]', sec).forEach((b) => { b.classList.toggle('is-on', Number(b.dataset.amen) === i); b.setAttribute('aria-pressed', String(Number(b.dataset.amen) === i)); });
     imgs.forEach((im, k) => im.classList.toggle('is-on', k === i));
     title.textContent = cap[i][0]; text.textContent = cap[i][1];
     if (!REDUCED) gsap.fromTo([title, text], { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: EASE, stagger: 0.08 });

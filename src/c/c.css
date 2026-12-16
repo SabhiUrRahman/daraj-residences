@@ -5,6 +5,8 @@
 
 /* Variant C: Variant A's story told in Variant B's framed cards. */
 .page-c { background: var(--pearl); }
+/* dark cards and sections take the ice focus ring (navy on the light ones, from base.css) */
+.page-c :is(.live, .dive, .res, .inside, .eclipse, .cfoot) { --focus: var(--ice); }
 .nw { white-space: nowrap; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 

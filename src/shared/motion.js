@@ -7,7 +7,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import { CustomEase } from 'gsap/CustomEase';
 import Lenis from 'lenis';
-import { enhanceButtons, magnetic, cursorLabel } from './interact.js';
+import { enhanceButtons, magnetic, cursorLabel, goTo } from './interact.js';
 import { initNav } from './nav.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText, CustomEase);
@@ -30,19 +30,28 @@ export function initLenis() {
   return lenis;
 }
 
-// Smooth scroll for every in-page link (nav, footer, CTAs).
+const byHash = (id) => { try { return id && id.length > 1 ? document.querySelector(id) : null; } catch { return null; } };
+
+// Smooth scroll for every in-page link (nav, footer, CTAs). One listener on the document,
+// so links with their own handler (hero rooms, mobile menu) can take over first.
 export function smoothAnchors(lenis) {
-  document.querySelectorAll('a[href^="#"]').forEach((a) => {
-    a.addEventListener('click', (e) => {
-      const id = a.getAttribute('href');
-      if (!id || id.length < 2) return;
-      const target = document.querySelector(id);
-      if (!target) return;
-      e.preventDefault();
-      if (lenis) lenis.scrollTo(target, { duration: 1.6, easing: (t) => (t < 0.5 ? 16 * t ** 5 : 1 - Math.pow(-2 * t + 2, 5) / 2) });
-      else target.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth' });
-    });
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest('a[href^="#"]');
+    const id = a && a.getAttribute('href');
+    const target = byHash(id);
+    if (!target) return;
+    e.preventDefault();
+    goTo(target, lenis, { hash: id, focus: !target.contains(a) });
   });
+  // opened with an address like /c/#residences: go there once the pinned scenes are measured
+  const start = byHash(location.hash);
+  if (start) {
+    window.addEventListener('load', () => requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+      if (lenis) lenis.scrollTo(start, { immediate: true, force: true }); else start.scrollIntoView();
+    }), { once: true });
+  }
 }
 
 // Nav hides on the way down and returns on the way up; active link follows the section;
