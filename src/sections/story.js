@@ -1,31 +1,12 @@
-// Variant A sections. Each export wires one section; pages call the ones they use.
-import { gsap, ScrollTrigger, SplitText, EASE, EASE_IO, REDUCED } from '../shared/motion.js';
+// Story sections of the page: the idea, the architecture drawing, the residences night scan,
+// Residence 3402, amenities and ownership. Each export wires one section.
+import { gsap, ScrollTrigger, EASE, EASE_IO, REDUCED } from '../lib/motion.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-/* ---------- 01 · Hero ---------- */
-export function heroA({ nav } = {}) {
-  const hero = $('#arrival');
-  const canvas = $('.hero__canvas', hero);
-  const letters = $$('.hero__word span', hero);
-  const intro = $('.hero__intro', hero);
-  if (REDUCED) return;
-  const tl = gsap.timeline({ defaults: { ease: EASE } });
-  tl.from(canvas, { scale: 1.12, duration: 2.2 }, 0)
-    .from(letters, { yPercent: 55, opacity: 0, duration: 1.3, stagger: 0.09 }, 0.25)
-    .from(intro, { y: 40, opacity: 0, duration: 0.9 }, 0.9)
-    .fromTo(nav, { y: -24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, clearProps: 'transform,opacity,visibility' }, 0.7);
-  // scroll: the word opens around the tower, the city settles back
-  const out = gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.6 } });
-  out.to(letters.slice(0, 2), { xPercent: -28, ease: 'none' }, 0)
-    .to(letters.slice(2), { xPercent: 22, ease: 'none' }, 0)
-    .to(canvas, { scale: 1.08, ease: 'none' }, 0)
-    .to(intro, { y: -40, opacity: 0, ease: 'none' }, 0);
-}
-
 /* ---------- 02 · The idea ---------- */
-export function ideaA() {
+export function idea() {
   const stage = $('.idea__stage');
   if (!stage || REDUCED) return;
   const tl = gsap.timeline({ scrollTrigger: { trigger: stage, start: 'top 92%', end: 'center 55%', scrub: 0.7 } });
@@ -83,7 +64,7 @@ export function architecture() {
 }
 
 /* ---------- 05 · Residences: pinned night scan ---------- */
-export function scanA({ lenis, onZone, zones: customZones } = {}) {
+export function residenceScan({ lenis, zones } = {}) {
   const scan = $('[data-scan]');
   if (!scan) return;
   const pin = $('.scan__pin', scan);
@@ -93,12 +74,6 @@ export function scanA({ lenis, onZone, zones: customZones } = {}) {
   const tabs = $$('.scan__types button', scan);
   const el = (k) => $(`[data-scan-${k}]`, scan);
   const put = (k, v) => { const e = el(k); if (e) e.textContent = v; };
-  const zones = customZones || [
-    { max: 24, type: '1 Bedroom', beds: '1', area: '78–96 m²', view: 'Garden and Creek', price: 'AED 2.4M', zone: 'the garden residences.' },
-    { max: 40, type: '2 Bedroom', beds: '2', area: '118–142 m²', view: 'Creek', price: 'AED 3.9M', zone: 'the Creek residences.' },
-    { max: 55, type: '3 Bedroom', beds: '3 + maid', area: '198–226 m²', view: 'Creek and skyline', price: 'AED 7.9M', zone: 'the sky residences.' },
-    { max: 62, type: 'Sky Penthouse', beds: '4 + pool', area: '410 m²', view: 'Full skyline', price: 'On request', zone: 'the penthouses.' },
-  ];
   let zi = -1;
   const update = (p) => {
     const scanPct = 88 - p * 74; // line rises from 88% to 14% of the screen
@@ -114,7 +89,6 @@ export function scanA({ lenis, onZone, zones: customZones } = {}) {
     put('label', `Level ${lvl} · ${zones[z].type}`);
     if (z !== zi) {
       zi = z;
-      if (onZone) onZone(z);
       const q = zones[z];
       put('beds', q.beds); put('area', q.area); put('view', q.view); put('price', q.price); put('zone', q.zone);
       tabs.forEach((t, i) => { t.classList.toggle('is-on', i === z); t.setAttribute('aria-current', String(i === z)); });
@@ -134,7 +108,7 @@ export function scanA({ lenis, onZone, zones: customZones } = {}) {
 }
 
 /* ---------- 06 · Inside: slab bands ---------- */
-export function insideA() {
+export function insideResidence() {
   const sec = $('[data-inside]');
   if (!sec) return;
   const host = $('[data-bands]', sec);
@@ -190,22 +164,12 @@ export function amenities() {
   if (!sec) return;
   const imgs = $$('.amen__preview img', sec);
   const title = $('[data-amen-title]', sec), text = $('[data-amen-text]', sec);
-  const cap = [
-    ['Infinity sky pool', '244 m above the Creek · open sunrise to midnight · residents only'],
-    ['Residents’ majlis', 'A long table for twenty, with the Creek beyond'],
-    ['Spa and hammam', 'Steam, stone and a cold plunge on Level 5'],
-    ['Podium garden', 'Shaded paths and water courts on Level 4'],
-    ['Private cinema', 'Twelve seats, booked from the residents’ app'],
-    ['Creek-side marina', 'Berths for day boats at the foot of the tower'],
-  ];
-  // a page can give its own caption per photo (data-cap-title / data-cap-text)
-  imgs.forEach((im, i) => { if (im.dataset.capTitle && cap[i]) cap[i] = [im.dataset.capTitle, im.dataset.capText || cap[i][1]]; });
   const set = (i) => {
     $$('[data-amen]', sec).forEach((b) => { b.classList.toggle('is-on', Number(b.dataset.amen) === i); b.setAttribute('aria-pressed', String(Number(b.dataset.amen) === i)); });
     imgs.forEach((im, k) => im.classList.toggle('is-on', k === i));
-    // a caption set on the photo (from the markup or the database) wins over the default
-    title.textContent = imgs[i].dataset.capTitle || cap[i][0];
-    text.textContent = imgs[i].dataset.capText || cap[i][1];
+    // each photo carries its caption (written in the markup, kept current from the database)
+    title.textContent = imgs[i].dataset.capTitle;
+    text.textContent = imgs[i].dataset.capText;
     if (!REDUCED) gsap.fromTo([title, text], { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: EASE, stagger: 0.08 });
   };
   $$('[data-amen]', sec).forEach((b) => {
@@ -219,14 +183,4 @@ export function amenities() {
 export function ownership() {
   if (REDUCED) return;
   gsap.from('.own__seg', { scaleX: 0, opacity: 0, duration: 0.8, ease: EASE_IO, stagger: 0.14, scrollTrigger: { trigger: '.own__plan', start: 'top 88%', once: true } });
-}
-
-/* ---------- 09 · Crown ---------- */
-export function crownA() {
-  const word = $('.crown__word');
-  if (!word) return;
-  const split = SplitText.create(word, { type: 'chars' });
-  if (REDUCED) return;
-  gsap.from(split.chars, { yPercent: 60, opacity: 0, duration: 1.2, ease: EASE, stagger: 0.1, scrollTrigger: { trigger: '#crown', start: 'top 70%', once: true } });
-  gsap.fromTo('.crown__img', { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '#crown', start: 'top bottom', end: 'bottom bottom', scrub: 0.6 } });
 }

@@ -1,7 +1,7 @@
 // Cyanotype map of the Al Jaddaf area (illustrative, not to scale).
 import { drawLines } from './motion.js';
 
-export const DEST = [
+const DEST = [
   ['Dubai Creek Harbour', 6, 1190, 300],
   ['Dubai Design District', 7, 860, 700],
   ['Downtown · Burj Khalifa', 9, 730, 800],
@@ -11,7 +11,7 @@ export const DEST = [
 ];
 const DX = 975, DY = 548;
 
-export function mapSVG() {
+function mapSVG() {
   const roads = ['M 560 600 L 1440 360', 'M 760 950 C 820 700 900 640 1000 560', 'M 600 420 L 1000 600 L 1440 690', 'M 1180 0 L 1240 950'];
   const legs = DEST.map(([n, m, x, y], i) => `
     <g class="map__dest${x > 1100 ? ' map__dest--right' : ''}" data-i="${i}">

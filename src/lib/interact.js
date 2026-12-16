@@ -1,5 +1,5 @@
 // Micro-interactions shared by every page: rolling button labels, arrow swaps,
-// fill that grows from the side the cursor came in, magnetic pull, cursor label.
+// fill that grows from the side the cursor came in, magnetic pull.
 import { gsap } from 'gsap';
 
 export const FINE = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -67,7 +67,7 @@ export function enhanceButtons(root = document) {
     });
   });
   // round prev / next buttons
-  root.querySelectorAll('.spatial__arrow, .stack__arrow, [data-ibtn]').forEach((b) => {
+  root.querySelectorAll('.stack__arrow').forEach((b) => {
     if (b.dataset.ready) return;
     b.dataset.ready = '1';
     b.classList.add('ibtn');
@@ -80,7 +80,7 @@ export function enhanceButtons(root = document) {
 // Buttons lean towards the cursor (max 6 px), desktop only.
 export function magnetic(root = document) {
   if (!FINE || REDUCED) return;
-  root.querySelectorAll('.btn, .ibtn, [data-magnetic]').forEach((el) => {
+  root.querySelectorAll('.btn, .ibtn').forEach((el) => {
     if (el.dataset.mag) return;
     el.dataset.mag = '1';
     const x = gsap.quickTo(el, 'x', { duration: 0.5, ease: 'power3.out' });
@@ -93,26 +93,4 @@ export function magnetic(root = document) {
     });
     el.addEventListener('pointerleave', () => { x(0); y(0); });
   });
-}
-
-// A small label follows the cursor over elements with data-cursor="View" etc.
-export function cursorLabel() {
-  if (!FINE || REDUCED) return;
-  const c = document.createElement('div');
-  c.className = 'cursor';
-  c.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(c);
-  const x = gsap.quickTo(c, 'x', { duration: 0.45, ease: 'power3.out' });
-  const y = gsap.quickTo(c, 'y', { duration: 0.45, ease: 'power3.out' });
-  let on = null;
-  window.addEventListener('pointermove', (e) => {
-    x(e.clientX); y(e.clientY);
-    const t = e.target.closest ? e.target.closest('[data-cursor]') : null;
-    if (t !== on) {
-      on = t;
-      if (t) c.textContent = t.dataset.cursor;
-      c.classList.toggle('is-on', !!t);
-    }
-  }, { passive: true });
-  document.addEventListener('pointerleave', () => { on = null; c.classList.remove('is-on'); });
 }

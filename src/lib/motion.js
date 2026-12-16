@@ -7,12 +7,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import { CustomEase } from 'gsap/CustomEase';
 import Lenis from 'lenis';
-import { enhanceButtons, magnetic, cursorLabel, goTo } from './interact.js';
+import { enhanceButtons, magnetic, goTo } from './interact.js';
 import { initNav } from './nav.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText, CustomEase);
 
-export { gsap, ScrollTrigger, SplitText };
+export { gsap, ScrollTrigger };
 export const EASE = CustomEase.create('daraj', '0.22, 1, 0.36, 1');
 export const EASE_IO = CustomEase.create('darajInOut', '0.65, 0, 0.35, 1');
 export const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -44,7 +44,7 @@ export function smoothAnchors(lenis) {
     e.preventDefault();
     goTo(target, lenis, { hash: id, focus: !target.contains(a) });
   });
-  // opened with an address like /c/#residences: go there once the pinned scenes are measured
+  // opened with an address like /#residences: go there once the pinned scenes are measured
   const start = byHash(location.hash);
   if (start) {
     window.addEventListener('load', () => requestAnimationFrame(() => {
@@ -167,14 +167,10 @@ export function drawLines(svg, { scrub = false, trigger, start = 'top 75%', end 
   });
 }
 
-export function setYear() {
-  document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
-}
-
 // Glass forms. With `send` (the dynamic page) the request is stored first and the form says
 // whether it worked; without it the form only shows its confirmation.
-export function conceptForms(send) {
-  document.querySelectorAll('form[data-concept]').forEach((f) => {
+export function requestForms(send) {
+  document.querySelectorAll('form[data-request]').forEach((f) => {
     f.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (f.dataset.busy || f.dataset.sent) return;
@@ -214,15 +210,13 @@ export function initCommon({ nav, sections = [], themeLine, send } = {}) {
   initNav(nav, lenis);
   enhanceButtons();
   magnetic();
-  cursorLabel();
   smoothAnchors(lenis);
   navBehaviour(nav, sections, { themeLine });
   splitHeadings();
   reveals();
   imageReveals();
   counters();
-  conceptForms(send);
-  setYear();
+  requestForms(send);
   window.addEventListener('load', () => ScrollTrigger.refresh());
   return lenis;
 }

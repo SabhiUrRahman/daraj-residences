@@ -1,4 +1,4 @@
-/* Cyanotype map styles (shared by both variants). */
+/* Location: the cyanotype map of Al Jaddaf with drive times. */
 .map__svg { width: 100%; height: 100%; display: block; overflow: visible; }
 .map__creek { fill: none; stroke: var(--mist); stroke-width: 84; stroke-linecap: round; }
 .map__centre { fill: none; stroke: var(--cyan); stroke-opacity: .5; stroke-width: 1; stroke-dasharray: 6 6; }

@@ -1,8 +1,16 @@
 {
-  "name": "daraj-ufuq-concept",
+  "name": "daraj-residences",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "description": "Daraj by Ufuq: a one-page residential tower site with live content and an admin portal (Vite, GSAP, Supabase).",
   "type": "module",
+  "author": "Syed Sabhi Ur Rahman",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SabhiUrRahman/daraj-residences.git"
+  },
+  "homepage": "https://sabhiurrahman.github.io/daraj-residences/",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

@@ -2,7 +2,7 @@
 // Everything the browser may do is checked again by the database (row level security in
 // supabase/schema.sql); this page only decides what to show.
 import { createClient } from '@supabase/supabase-js';
-import { SUPABASE_URL, SUPABASE_KEY } from '../shared/db-config.js';
+import { SUPABASE_URL, SUPABASE_KEY } from '../lib/supabase-config.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const el = (tag, attrs = {}, ...kids) => {

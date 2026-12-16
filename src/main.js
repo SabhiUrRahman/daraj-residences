@@ -1,11 +1,12 @@
-// Variant C: one page that merges A (the ascent) and B (framed sections).
-import { gsap, ScrollTrigger, EASE, REDUCED, initCommon } from '../shared/motion.js';
-import { initMap } from '../shared/map.js';
-import { ideaA, architecture, scanA, insideA, amenities, ownership } from '../a/sections.js';
-import { liveHero, dive, stack, eclipse } from '../b/sections.js';
-import { startLive, sendLead } from './live.js';
-import roomLiving from '../img/apartment.webp';
-import roomDining from '../img/dining.webp';
+// Daraj by Ufuq: the one-page site. Wires the shared motion system, every section,
+// and the live content from the database (see sections/live-content.js).
+import { gsap, ScrollTrigger, EASE, REDUCED, initCommon } from './lib/motion.js';
+import { initMap } from './lib/map.js';
+import { idea, architecture, residenceScan, insideResidence, amenities, ownership } from './sections/story.js';
+import { liveHero, dive, stack, eclipse } from './sections/scenes.js';
+import { startLive, sendLead } from './sections/live-content.js';
+import roomLiving from './img/apartment.webp';
+import roomDining from './img/dining.webp';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -40,7 +41,7 @@ const lenis = initCommon({
 });
 
 liveHero({ nav, lenis });
-ideaA();
+idea();
 dive();
 initMap($('[data-loc]'));
 architecture();
@@ -55,7 +56,7 @@ architecture();
     { max: 55, type: 'Duplex', beds: '4', area: '260–290 m²', view: 'Skyline', price: 'AED 11.5M', zone: 'the duplexes.' },
     { max: 62, type: 'Sky Penthouse', beds: '4 + pool', area: '410 m²', view: 'Full skyline', price: 'On request', zone: 'the penthouses.' },
   ];
-  const scan = scanA({ lenis, zones });
+  const scan = residenceScan({ lenis, zones });
   // residences, prices and amenities come from the database once it answers, and stay live
   startLive({ zones, refreshScan: () => scan && scan.refresh() });
   const jumps = [...document.querySelectorAll('.res .scan__types button')].map((b) => Number(b.dataset.jump));
@@ -71,7 +72,7 @@ architecture();
   });
 })();
 
-insideA();
+insideResidence();
 amenities();
 stack();
 ownership();
@@ -111,4 +112,3 @@ eclipse();
   });
 })();
 
-window.addEventListener('load', () => ScrollTrigger.refresh());

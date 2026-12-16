@@ -168,10 +168,8 @@ function mobileMenu(nav, lenis) {
   });
   const cta = nav.querySelector('.nav__cta, .btn');
   const ctaHref = cta ? cta.getAttribute('href') : '#crown';
-  // second button: the brochure when the page has one (there is no sales WhatsApp number in the concept)
-  const second = document.getElementById('brochure') ? '<a class="btn btn--ghost" href="#brochure">Get the brochure</a>' : `<a class="btn btn--ghost" href="${ctaHref}">WhatsApp us</a>`;
   menu.innerHTML = `<nav class="menu__list" aria-label="Menu">${list}</nav>
-    <div class="menu__foot" data-mi><a class="btn btn--ice" href="${ctaHref}">Book a viewing <span class="arr">→</span></a>${second}<p class="mono">Al Jaddaf Waterfront · Dubai</p></div>`;
+    <div class="menu__foot" data-mi><a class="btn btn--ice" href="${ctaHref}">Book a viewing <span class="arr">→</span></a><a class="btn btn--ghost" href="#brochure">Get the brochure</a><p class="mono">Al Jaddaf Waterfront · Dubai</p></div>`;
   document.body.appendChild(menu);
 
   let isOpen = false;

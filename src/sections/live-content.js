@@ -2,7 +2,7 @@
 // then reads the current values from the database (residences, prices, amenities) and keeps
 // listening, so a change saved in the admin shows here without a reload. If the database
 // cannot be reached, the page keeps what it shipped with.
-import { SUPABASE_URL, SUPABASE_KEY } from '../shared/db-config.js';
+import { SUPABASE_URL, SUPABASE_KEY } from '../lib/supabase-config.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -151,7 +151,7 @@ export async function sendLead(form) {
   if (!db) return false;
   const fd = new FormData(form);
   if (clean(fd.get('company'))) return true; // a filled hidden field means a bot: pretend it worked, store nothing
-  const row = { kind: form.dataset.lead, name: clean(fd.get('name')), phone: clean(fd.get('phone')), email: clean(fd.get('email')), residence: clean(fd.get('type')) };
+  const row = { kind: form.dataset.request, name: clean(fd.get('name')), phone: clean(fd.get('phone')), email: clean(fd.get('email')), residence: clean(fd.get('type')) };
   try {
     const { error } = await db.from('leads').insert(row);
     return !error;

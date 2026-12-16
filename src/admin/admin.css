@@ -1,5 +1,5 @@
 /* Daraj admin: the site's tokens and type, calm and dense enough for daily use. */
-@import '../shared/base.css';
+@import '../styles/base.css';
 
 .adm { background: var(--pearl); color: var(--ink); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

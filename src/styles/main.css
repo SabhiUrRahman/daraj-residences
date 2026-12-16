@@ -1,46 +1,46 @@
-@import '../shared/base.css';
-@import '../shared/map.css';
-@import '../a/sections.css';
-@import '../b/sections.css';
+@import './base.css';
+@import './map.css';
+@import './story.css';
+@import './scenes.css';
 
-/* Variant C: Variant A's story told in Variant B's framed cards. */
-.page-c { background: var(--pearl); }
+/* Daraj one-page layout: the story sections set in framed cards, plus page-level overrides. */
+.home { background: var(--pearl); }
 /* dark cards and sections take the ice focus ring (navy on the light ones, from base.css) */
-.page-c :is(.live, .dive, .res, .inside, .eclipse, .cfoot) { --focus: var(--ice); }
+.home :is(.live, .dive, .res, .inside, .eclipse, .cfoot) { --focus: var(--ice); }
 .nw { white-space: nowrap; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* One rhythm: 96 px between sections (16 px section end + 80 px head), 16 px between framed cards */
-.page-c .sec { padding-bottom: var(--inset); }
-.page-c .head { padding-top: clamp(48px, 5.6vw, 80px); }
-.page-c .idea { padding-block: clamp(48px, 5.6vw, 80px) var(--inset); }
-.page-c #crown { padding-top: 0; }
+.home .sec { padding-bottom: var(--inset); }
+.home .head { padding-top: clamp(48px, 5.6vw, 80px); }
+.home .idea { padding-block: clamp(48px, 5.6vw, 80px) var(--inset); }
+.home #crown { padding-top: 0; }
 /* One title style: Zodiak with an italic accent, like the A sections */
-.page-c .head__title { font-family: var(--f-serif); font-weight: 300; font-size: clamp(34px, 3.9vw, 56px); line-height: 1.07; letter-spacing: -0.02em; }
-.page-c .head__title, .page-c .cfoot__title, .page-c .scan__title, .page-c .inside__title, .page-c .amen__title, .page-c .arch__title { text-wrap: balance; }
-.page-c .head__title em { font-family: var(--f-edit); font-style: italic; font-size: 1.07em; letter-spacing: 0; }
-.page-c .mapcard__list { align-self: center; }
+.home .head__title { font-family: var(--f-serif); font-weight: 300; font-size: clamp(34px, 3.9vw, 56px); line-height: 1.07; letter-spacing: -0.02em; }
+.home .head__title, .home .cfoot__title, .home .scan__title, .home .inside__title, .home .amen__title, .home .arch__title { text-wrap: balance; }
+.home .head__title em { font-family: var(--f-edit); font-style: italic; font-size: 1.07em; letter-spacing: 0; }
+.home .mapcard__list { align-self: center; }
 /* section heads inside framed cards start below the floating nav */
-.page-c .inside__head { top: clamp(88px, 8vw, 112px); }
+.home .inside__head { top: clamp(88px, 8vw, 112px); }
 /* short laptop screens: the level card drops its plan drawing so it stays below the nav */
-@media (min-width: 761px) and (max-height: 820px) { .page-c .res .scan__plan { display: none; } }
+@media (min-width: 761px) and (max-height: 820px) { .home .res .scan__plan { display: none; } }
 @media (min-width: 761px) and (max-height: 720px) {
-  .page-c .res .scan__line2 { display: none; }
-  .page-c .res .scan__head { top: 96px; }
+  .home .res .scan__line2 { display: none; }
+  .home .res .scan__head { top: 96px; }
 }
 @media (min-width: 761px) and (max-height: 640px) {
-  .page-c .res .scan__head { top: 88px; }
-  .page-c .res .scan__num { font-size: 20vh; }
+  .home .res .scan__head { top: 88px; }
+  .home .res .scan__num { font-size: 20vh; }
 }
 /* small laptops: keep the idea words on two lines each side */
-@media (min-width: 1025px) and (max-width: 1300px) { .page-c .idea__words { font-size: 5.2vw; } }
+@media (min-width: 1025px) and (max-width: 1300px) { .home .idea__words { font-size: 5.2vw; } }
 
-/* Variant A sections become framed rounded cards, like the B sections around them */
+/* the story sections sit in framed rounded cards, like the scenes around them */
 .cframe { margin: 0 var(--inset) var(--inset); border-radius: var(--radius); overflow: clip; }
 /* content inside a framed card keeps the page's 64 px edge (the card already sits 16 px in) */
-.page-c .cframe.wrap, .page-c .cframe .wrap { padding-inline: calc(var(--pad) - var(--inset)); }
+.home .cframe.wrap, .home .cframe .wrap { padding-inline: calc(var(--pad) - var(--inset)); }
 
-/* ===== Residences: Variant A's night scan; the type tabs are cards ===== */
+/* ===== Residences: the night scan; the type tabs are photo cards ===== */
 .res .scan__types { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; padding-top: 48px; padding-bottom: 24px; }
 .res .scan__types button { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start; padding: 12px 12px 16px; row-gap: 14px; border: 1px solid rgba(255, 255, 255, .12); border-radius: 18px; background: rgba(255, 255, 255, .05); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); color: var(--pearl); text-align: left; transition: background 500ms var(--ease-io), color 500ms var(--ease-io), border-color 500ms var(--ease-io), translate var(--t-hover) var(--ease), scale 200ms var(--ease); }
 .res .scan__types button:active { scale: .98; }
@@ -103,7 +103,7 @@
 .cfoot__title { margin: 18px 0 32px; font-size: clamp(52px, 6.7vw, 96px); line-height: .96; letter-spacing: -.01em; }
 .cfoot__btns { display: flex; flex-wrap: wrap; gap: 12px; }
 .cfoot__btns .btn { padding: 1em 1.7em; }
-.cfoot__btns .btn--ghost { --fg: var(--pearl); }
+
 .cfoot__brochure { padding: 28px; border-radius: 20px; background: rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .1); }
 .cfoot__brochure .mono { margin: 0 0 12px; color: var(--ice); }
 .cfoot__btitle { margin: 0 0 10px; font-size: clamp(26px, 2.1vw, 30px); line-height: 1.07; }
@@ -149,24 +149,24 @@
 
 /* ===== Hero ===== */
 /* the zoom dives into the facade of the tower, not the sky beside it */
-.page-c .live__street { transform-origin: 94% 48%; }
+.home .live__street { transform-origin: 94% 48%; }
 /* passing the glass: the light fills the frame and the title is etched in ink on it */
-.page-c .live__flare { background: radial-gradient(130% 110% at 55% 48%, rgba(228, 244, 255, .97) 0%, rgba(228, 244, 255, .9) 50%, rgba(228, 244, 255, .55) 100%); }
-.page-c .live__glass-title .mono { color: rgba(14, 26, 36, .7); }
-.page-c .live__glass-title .h-word { color: var(--ink); text-shadow: none; }
+.home .live__flare { background: radial-gradient(130% 110% at 55% 48%, rgba(228, 244, 255, .97) 0%, rgba(228, 244, 255, .9) 50%, rgba(228, 244, 255, .55) 100%); }
+.home .live__glass-title .mono { color: rgba(14, 26, 36, .7); }
+.home .live__glass-title .h-word { color: var(--ink); text-shadow: none; }
 /* two rooms in the index, so Book a viewing sits just above it */
-@media (min-width: 1025px) { .page-c .live__cta { bottom: calc(clamp(56px, 7vw, 92px) + 137px); } }
+@media (min-width: 1025px) { .home .live__cta { bottom: calc(clamp(56px, 7vw, 92px) + 137px); } }
 
 /* ===== Portrait screens: the hero photo fills the card, like the desktop hero ===== */
 @media (max-width: 760px), (orientation: portrait) and (max-width: 1100px) {
-  .page-c .live__card { background: #8ba5c4; }
-  .page-c .live__canvas { top: 0; bottom: 0; left: 0; width: auto; height: 100%; translate: -20.5% 0; -webkit-mask-image: none; mask-image: none; }
-  .page-c .live__word { right: auto; left: 21.6%; top: 39%; font-size: 7.6cqw; }
+  .home .live__card { background: #8ba5c4; }
+  .home .live__canvas { top: 0; bottom: 0; left: 0; width: auto; height: 100%; translate: -20.5% 0; -webkit-mask-image: none; mask-image: none; }
+  .home .live__word { right: auto; left: 21.6%; top: 39%; font-size: 7.6cqw; }
   /* the info card sits low, like the desktop hero, so the word stays clear in the sky */
-  .page-c .live__info { top: auto; bottom: 52px; }
-  .page-c .live__street { transform-origin: 52% 74%; }
+  .home .live__info { top: auto; bottom: 52px; }
+  .home .live__street { transform-origin: 52% 74%; }
   /* a soft zenith shade keeps the light nav readable over the pale sky */
-  .page-c .live__street::after { content: ''; position: absolute; inset: 0 0 auto; height: 200px; background: linear-gradient(180deg, rgba(11, 22, 36, .42), rgba(11, 22, 36, 0)); pointer-events: none; }
+  .home .live__street::after { content: ''; position: absolute; inset: 0 0 auto; height: 200px; background: linear-gradient(180deg, rgba(11, 22, 36, .42), rgba(11, 22, 36, 0)); pointer-events: none; }
 }
 
 /* portrait tablets: a larger wordmark anchors the tall footer */
@@ -177,10 +177,10 @@
 /* ===== Tablet ===== */
 @media (max-width: 1024px) {
   /* touch: every control at least 44 px tall; hotspot labels only on hover screens */
-  .page-c .btn { min-height: 44px; }
-  .page-c .inside__toggle .pill { min-height: 40px; padding-inline: 16px; }
-  .page-c .hot { min-width: 44px; min-height: 44px; justify-content: center; }
-  .page-c .hot span { display: none; }
+  .home .btn { min-height: 44px; }
+  .home .inside__toggle .pill { min-height: 40px; padding-inline: 16px; }
+  .home .hot { min-width: 44px; min-height: 44px; justify-content: center; }
+  .home .hot span { display: none; }
   .obento__row--1, .obento__row--2 { grid-template-columns: 1fr; }
   .obento__side { grid-template-rows: none; grid-template-columns: 1fr 1fr; }
   .obento__side .tile--tower { min-height: 280px; }
@@ -193,14 +193,14 @@
   .res .scan__types { gap: 12px; }
   .res .scan__types .rc__text b { font-size: 19px; }
   /* map: drawn at its own proportions, no empty bands above and below */
-  .page-c .mapcard__map { height: auto; aspect-ratio: 900 / 840; max-height: 75svh; }
+  .home .mapcard__map { height: auto; aspect-ratio: 900 / 840; max-height: 75svh; }
 }
 
 /* ===== Phones ===== */
 @media (max-width: 760px) {
   .cframe { margin: 0 8px 8px; border-radius: 20px; }
-  .page-c .head { padding-top: 56px; }
-  .page-c .idea { padding-top: 56px; }
+  .home .head { padding-top: 56px; }
+  .home .idea { padding-top: 56px; }
   .scan.res { height: 240vh; }
   .res .scan__card { bottom: 336px; }
   .res .scan__level { bottom: auto; }
@@ -217,61 +217,60 @@
 
 /* ===== Phones: detail pass ===== */
 @media (max-width: 760px) {
-  .page-c .cfoot__title br { display: none; }
-  .page-c .res .scan__card { background: rgba(5, 8, 13, .74); }
-  .page-c .inside__shade { background: linear-gradient(180deg, rgba(5, 8, 13, .86) 0%, rgba(5, 8, 13, .5) 30%, rgba(5, 8, 13, 0) 52%); }
-  .page-c .inside__meta { max-width: 300px; line-height: 1.5; }
-  .page-c .amen__list button { grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; padding: 16px 0; }
-  .page-c .amen__list button b { font-size: 22px; line-height: 1.15; }
-  .page-c .obento__plan .own__seg { flex: none; min-height: 0; display: flex; align-items: center; gap: 16px; padding: 14px 18px; }
-  .page-c .obento__plan .own__seg b { flex: none; min-width: 72px; font-size: 30px; }
+  .home .cfoot__title br { display: none; }
+  .home .res .scan__card { background: rgba(5, 8, 13, .74); }
+  .home .inside__shade { background: linear-gradient(180deg, rgba(5, 8, 13, .86) 0%, rgba(5, 8, 13, .5) 30%, rgba(5, 8, 13, 0) 52%); }
+  .home .inside__meta { max-width: 300px; line-height: 1.5; }
+  .home .amen__list button { grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; padding: 16px 0; }
+  .home .amen__list button b { font-size: 22px; line-height: 1.15; }
+  .home .obento__plan .own__seg { flex: none; min-height: 0; display: flex; align-items: center; gap: 16px; padding: 14px 18px; }
+  .home .obento__plan .own__seg b { flex: none; min-width: 72px; font-size: 30px; }
 
   /* hero rooms: the room name fits the card */
-  .page-c .live__roomtitle { font-size: 13.4cqw; min-width: 0; }
-
+  .home .live__roomtitle { font-size: 13.4cqw; min-width: 0; }
 
   /* residences: title below the nav, level under it, compact type cards */
-  .page-c .res .scan__head { top: 92px; }
-  .page-c .res .scan__title { font-size: 28px; }
-  .page-c .res .scan__level { top: 180px; }
-  .page-c .res .scan__num { font-size: 76px; }
-  .page-c .res .scan__line2 { font-size: 18px; max-width: 300px; }
-  .page-c .res .scan__types { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-top: 20px; padding-bottom: 12px; }
-  .page-c .res .scan__types button { grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; row-gap: 0; align-items: center; padding: 10px 12px 12px; border-radius: 14px; }
-  .page-c .res .scan__types .rc__text { display: contents; }
-  .page-c .res .scan__types .rc__photo { grid-column: 2; grid-row: 1; justify-self: end; width: 44px; height: 26px; margin: 0; border-radius: 8px; }
-  .page-c .res .scan__types .rc__text .mono { grid-column: 1; grid-row: 1; }
-  .page-c .res .scan__types .rc__text b { grid-column: 1 / -1; margin-top: 8px; font-size: 18px; white-space: nowrap; }
-  .page-c .res .scan__types .rc__text em { grid-column: 1 / -1; margin-top: 3px; font-size: 12.5px; line-height: 1.3; text-align: left; }
+  .home .res .scan__head { top: 92px; }
+  .home .res .scan__title { font-size: 28px; }
+  .home .res .scan__level { top: 180px; }
+  .home .res .scan__num { font-size: 76px; }
+  .home .res .scan__line2 { font-size: 18px; max-width: 300px; }
+  .home .res .scan__types { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-top: 20px; padding-bottom: 12px; }
+  .home .res .scan__types button { grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; row-gap: 0; align-items: center; padding: 10px 12px 12px; border-radius: 14px; }
+  .home .res .scan__types .rc__text { display: contents; }
+  .home .res .scan__types .rc__photo { grid-column: 2; grid-row: 1; justify-self: end; width: 44px; height: 26px; margin: 0; border-radius: 8px; }
+  .home .res .scan__types .rc__text .mono { grid-column: 1; grid-row: 1; }
+  .home .res .scan__types .rc__text b { grid-column: 1 / -1; margin-top: 8px; font-size: 18px; white-space: nowrap; }
+  .home .res .scan__types .rc__text em { grid-column: 1 / -1; margin-top: 3px; font-size: 12.5px; line-height: 1.3; text-align: left; }
   /* the fifth card (Sky Penthouse) spans the row: name and price share a line */
-  .page-c .res .scan__types button:last-child { grid-column: 1 / -1; }
-  .page-c .res .scan__types button:last-child .rc__text b { grid-column: 1; }
-  .page-c .res .scan__types button:last-child .rc__text em { grid-column: 2; grid-row: 2; align-self: end; margin: 0 0 2px; text-align: right; }
-  .page-c .res .scan__card { bottom: var(--types-h, 232px); }
+  .home .res .scan__types button:last-child { grid-column: 1 / -1; }
+  .home .res .scan__types button:last-child .rc__text b { grid-column: 1; }
+  .home .res .scan__types button:last-child .rc__text em { grid-column: 2; grid-row: 2; align-self: end; margin: 0 0 2px; text-align: right; }
+  .home .res .scan__card { bottom: var(--types-h, 232px); }
 
   /* amenities: the photo sits above the list, so a tap shows its picture */
-  .page-c .amen__copy { display: contents; }
-  .page-c .amen__title { grid-column: 1 / -1; margin-bottom: 32px; }
-  .page-c .amen__preview { order: 1; grid-column: 1 / -1; margin: 0 0 24px; aspect-ratio: auto; height: 340px; border-radius: 50vw 50vw 16px 16px; }
-  .page-c .amen__list { order: 2; grid-column: 1 / -1; }
+  .home .amen__copy { display: contents; }
+  .home .amen__title { grid-column: 1 / -1; margin-bottom: 32px; }
+  .home .amen__preview { order: 1; grid-column: 1 / -1; margin: 0 0 24px; aspect-ratio: auto; height: 340px; border-radius: 50vw 50vw 16px 16px; }
+  .home .amen__list { order: 2; grid-column: 1 / -1; }
 }
 /* short phone screens: keep the level, the card and the type cards apart */
 @media (max-width: 760px) and (min-height: 758px) and (max-height: 789px) {
-  .page-c .res .scan__line2 { display: none; }
+  .home .res .scan__line2 { display: none; }
 }
 @media (max-width: 760px) and (max-height: 757px) {
-  .page-c .res .scan__card { display: none; }
+  .home .res .scan__card { display: none; }
 }
 @media (max-width: 760px) and (max-height: 603px) {
-  .page-c .res .scan__line2 { display: none; }
+  .home .res .scan__line2 { display: none; }
 }
-.page-c .mapcard { padding-inline: calc(var(--pad) - var(--inset)); }
+.home .mapcard { padding-inline: calc(var(--pad) - var(--inset)); }
 
 /* ===== Small phones ===== */
 @media (max-width: 400px) {
-  .page-c .stack__ui { gap: 12px; }
-  .page-c .stack__cap { min-width: 0; }
+  .home .stack__ui { gap: 12px; }
+  .home .stack__cap { min-width: 0; }
 }
 
 /* Inside: a hotspot whose spot is cropped away on this screen stays hidden */
-.page-c .hot[hidden] { display: none; }
+.home .hot[hidden] { display: none; }

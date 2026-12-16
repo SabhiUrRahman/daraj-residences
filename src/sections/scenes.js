@@ -1,10 +1,6 @@
-// Variant B sections. Each export wires one section; pages call the ones they use.
-import { gsap, ScrollTrigger, EASE, EASE_IO, REDUCED } from '../shared/motion.js';
-import imgApt from '../img/apartment-1000.webp';
-import imgDining from '../img/dining-1000.webp';
-import imgCreek from '../img/creek-dusk-1000.webp';
-import imgPool from '../img/sky-pool-800.webp';
-import imgTower from '../img/idea-arch.webp';
+// Cinematic scenes of the page: the hero fly-in from the street into Residence 3402, the dive
+// over the Creek, the moments-of-the-day card stack and the crown booking card.
+import { gsap, ScrollTrigger, EASE, EASE_IO, REDUCED } from '../lib/motion.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -105,116 +101,13 @@ export function dive() {
     .fromTo($('.dive__haze', dive), { opacity: 1 }, { opacity: 0 }, 0);
 }
 
-/* ---------- 03 · Rooms switcher ---------- */
-export function rooms() {
-  const box = $('[data-rooms]');
-  if (!box) return;
-  const imgs = $$('.rooms__img', box), btns = $$('[data-room-i]', box);
-  const title = $('[data-rooms-title]', box), chips = $('[data-rooms-chips]', box);
-  const data = [
-    ['The living room', ['6.2 m wide', 'Floor-to-ceiling glass', 'Creek view']],
-    ['The dining room', ['Seats 8', 'Open kitchen', 'Morning light']],
-    ['The view', ['Dubai Creek', 'Downtown skyline', 'Sunset side']],
-  ];
-  let cur = 0;
-  const set = (i) => {
-    if (i === cur) return;
-    const from = imgs[cur], to = imgs[i];
-    btns.forEach((b, k) => { b.classList.toggle('is-on', k === i); b.setAttribute('aria-selected', k === i); });
-    to.classList.add('is-on');
-    gsap.set(to, { zIndex: 2 }); gsap.set(from, { zIndex: 1 });
-    gsap.fromTo(to, { clipPath: 'inset(0% 0% 0% 100%)', scale: 1.08 }, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: REDUCED ? 0 : 1, ease: EASE_IO, onComplete: () => { from.classList.remove('is-on'); gsap.set([from, to], { clearProps: 'zIndex' }); } });
-    gsap.to([title, chips], { opacity: 0, y: -10, duration: 0.25, ease: EASE, onComplete: () => {
-      title.textContent = data[i][0];
-      chips.innerHTML = data[i][1].map((c) => `<span class="pill">${c}</span>`).join('');
-      gsap.fromTo([title, chips], { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: EASE, stagger: 0.08 });
-    } });
-    cur = i;
-  };
-  btns.forEach((b) => b.addEventListener('click', () => set(Number(b.dataset.roomI))));
-}
-
-/* ---------- 04 · Spatial browsing ---------- */
-export function spatial({ box: root, stepMax = 186, onSelect, minimal = false } = {}) {
-  const box = root || $('[data-spatial]');
-  if (!box) return;
-  const stage = $('[data-stage]', box);
-  const types = [
-    { type: '1 Bedroom', short: '1 Bed', area: '78–96 m²', areaFull: '78–96 m² · 840–1,033 ft²', levels: 'L12 – L24', view: 'Garden + Creek', price: 'AED 2.4M', label: 'Residence 1204', desc: 'Light-filled one-bedroom with a deep balcony over the podium garden.', img: imgApt, floors: [12, 16, 20, 24] },
-    { type: '2 Bedroom', short: '2 Bed', area: '118–142 m²', areaFull: '118–142 m² · 1,270–1,528 ft²', levels: 'L18 – L40', view: 'Creek', price: 'AED 3.9M', label: 'Residence 2602', desc: 'Two bedrooms, both opening onto the curved terrace.', img: imgDining, floors: [18, 24, 30, 36, 40] },
-    { type: '3 Bedroom', short: '3 Bed', area: '198–226 m²', areaFull: '214 m² · 2,303 ft²', levels: 'L30 – L52', view: 'Creek + skyline', price: 'AED 7.9M', label: 'Residence 3402', desc: 'Creek-facing corner home with a 3.2 m deep curved terrace.', img: imgApt, floors: [30, 34, 40, 46, 52] },
-    { type: 'Duplex', short: 'Duplex', area: '260–290 m²', areaFull: '260–290 m² · 2,800–3,120 ft²', levels: 'L54 – L55', view: 'Skyline', price: 'AED 11.5M', label: 'Residence 5401', desc: 'Two floors joined by a sculpted stair and a double-height living room.', img: imgCreek, floors: [54] },
-    { type: 'Sky Penthouse', short: 'Penthouse', area: '410 m² + pool', areaFull: '410 m² · 4,413 ft²', levels: 'L56 – L58', view: 'Full skyline', price: 'On request', label: 'Residence 5801', desc: 'A private pool on the terrace and the whole Creek below.', img: imgPool, floors: [56, 57, 58] },
-  ];
-  const plan = '<svg class="sp-card__plan" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="1" y="1" width="98" height="98" rx="18"/><path d="M38 1 V99 M72 1 V62 M38 50 H99 M1 62 H38"/></svg>';
-  const cards = types.map((t, i) => {
-    const c = document.createElement('button');
-    c.className = 'sp-card';
-    c.setAttribute('aria-label', `${t.type}, ${t.area}`);
-    c.innerHTML = `${plan}<p class="sp-card__name">${t.type}</p><p class="sp-card__area">${t.area}</p><div class="sp-card__photo"><img src="${t.img}" alt="" loading="lazy"/><p class="sp-card__name">${t.type}</p><p class="sp-card__area">${t.area} · ${t.price.startsWith('AED') ? 'from ' + t.price : t.price.toLowerCase()}</p></div>`;
-    c.addEventListener('click', () => select(i, false, true));
-    stage.appendChild(c);
-    return c;
-  });
-  const filters = $('[data-sp-filters]', box);
-  filters.innerHTML = ['All', ...types.map((t) => t.short)].map((f, i) => `<button class="pill" role="tab" data-f="${i - 1}">${f}</button>`).join('');
-  const fBtns = $$('[data-f]', filters);
-  fBtns.forEach((b) => b.addEventListener('click', () => select(Number(b.dataset.f) < 0 ? 2 : Number(b.dataset.f), Number(b.dataset.f) < 0, true)));
-  const el = (k) => $(`[data-sp-${k}]`, box) || $(`[data-sp-${k}]`);
-  const floorsBox = el('floors');
-  let sel = 2;
-  const place = (animate = true) => {
-    const w = stage.clientWidth;
-    const step = Math.min(stepMax, w * 0.2);
-    cards.forEach((c, i) => {
-      const k = i - sel, a = Math.abs(k);
-      // minimal: only the selected card shows; neighbours slide out to the side as they fade
-      const props = minimal
-        ? { x: k * step * 0.7, y: 0, scale: a ? 0.9 : 1, autoAlpha: a ? 0 : 1, rotationY: -k * 8, zIndex: 10 - a }
-        : { x: k * step, y: a * 26, scale: [1, 0.8, 0.62][a] ?? 0.5, opacity: [1, 0.62, 0.35][a] ?? 0, rotationY: -k * 10, zIndex: 10 - a };
-      c.classList.toggle('is-on', k === 0);
-      if (animate && !REDUCED) gsap.to(c, { ...props, duration: 0.8, ease: EASE }); else gsap.set(c, props);
-    });
-  };
-  const panel = $('.spatial__panel', box) || $('.spatial__panel');
-  const fill = () => {
-    const t = types[sel];
-    el('label').textContent = `Selected · ${t.label}`;
-    el('type').textContent = t.type; el('desc').textContent = t.desc;
-    el('area').textContent = t.areaFull; el('levels').textContent = t.levels; el('view').textContent = t.view; el('price').textContent = t.price;
-    const mid = Math.floor((t.floors.length - 1) / 2);
-    floorsBox.innerHTML = t.floors.map((f, i) => `<button class="pill${i === mid ? ' is-on' : ''}" aria-pressed="${i === mid}">${f}</button>`).join('');
-    $$('button', floorsBox).forEach((b) => b.addEventListener('click', () => { $$('button', floorsBox).forEach((x) => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b); }); }));
-  };
-  function select(i, all = false, user = false) {
-    const prev = sel;
-    sel = Math.max(0, Math.min(types.length - 1, i));
-    if (user && onSelect) onSelect(sel);
-    if (!user && prev === sel && !all) return;
-    fBtns.forEach((b) => b.classList.toggle('is-on', all ? b.dataset.f === '-1' : Number(b.dataset.f) === sel));
-    place();
-    if (REDUCED) { fill(); return; }
-    gsap.to(panel.children, { opacity: 0, y: -10, duration: 0.25, ease: EASE, stagger: 0.02, overwrite: true, onComplete: () => { fill(); gsap.to(panel.children, { opacity: 1, y: 0, duration: 0.55, ease: EASE, stagger: 0.05 }); } });
-  }
-  $('[data-sp-prev]', box).addEventListener('click', () => select(sel - 1, false, true));
-  $('[data-sp-next]', box).addEventListener('click', () => select(sel + 1, false, true));
-  box.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') select(sel - 1, false, true); if (e.key === 'ArrowRight') select(sel + 1, false, true); });
-  swipe(stage, (d) => select(sel + d, false, true));
-  fill(); place(false);
-  fBtns.forEach((b) => b.classList.toggle('is-on', Number(b.dataset.f) === sel));
-  window.addEventListener('resize', () => place(false));
-  if (!REDUCED) gsap.from(cards, { y: 80, opacity: 0, duration: 0.9, ease: EASE, stagger: 0.08, scrollTrigger: { trigger: box, start: 'top 75%', once: true }, onComplete: () => place(false) });
-  return { select };
-}
-
 /* ---------- 05 · Card stack ---------- */
 export function stack() {
   const box = $('[data-stack]');
   if (!box) return;
   const cards = $$('.stack__card', box);
   const cap = $('[data-stack-cap]', box), count = $('[data-stack-count]', box);
-  const caps = ['06:40 · Sunrise on the Creek', '09:00 · Sky pool, L61', '13:00 · Lunch at home', '18:30 · Living room', '19:10 · Golden hour', '21:30 · Marina lights', '22:00 · The tower'];
-  $$('.stack__card', box).forEach((c, i) => { if (c.dataset.cap) caps[i] = c.dataset.cap; }); // a page can caption its own photos
+  const caps = cards.map((c) => c.dataset.cap); // each card carries its caption
   const N = cards.length;
   let cur = 3;
   let spread = REDUCED ? 1 : 0;
