@@ -2,6 +2,8 @@
 @import '../styles/base.css';
 
 .adm { background: var(--pearl); color: var(--ink); }
+/* screens switch with the hidden attribute; it must win over their own display */
+.adm [hidden] { display: none !important; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .adm-logo { margin: 0; font-family: var(--f-serif); font-weight: 300; font-size: 18px; letter-spacing: .3em; color: var(--pearl); }
 .adm-logo .ar { letter-spacing: 0; font-size: 19px; }
