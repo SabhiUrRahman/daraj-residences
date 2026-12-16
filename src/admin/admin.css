@@ -96,7 +96,8 @@
 .gridtable { display: grid; }
 .grid-row { display: grid; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(23, 50, 94, .16); }
 .grid-row--head { padding: 12px 0; border-bottom-color: rgba(23, 50, 94, .35); }
-.grid-res { grid-template-columns: minmax(150px, 1.3fr) minmax(100px, .9fr) minmax(120px, 1fr) minmax(120px, 1fr) auto minmax(90px, .7fr); }
+/* fixed tracks only: every row is its own grid, so the head and the rows must size their columns the same way */
+.grid-res { grid-template-columns: minmax(150px, 1.3fr) minmax(100px, .9fr) minmax(120px, 1fr) minmax(120px, 1fr) 272px minmax(90px, .7fr); }
 .grid-amen { grid-template-columns: minmax(180px, 1.6fr) 90px minmax(260px, 3.4fr) minmax(90px, .7fr); }
 .grid-row .act { justify-self: end; }
 .rowname { font-family: var(--f-word); font-weight: 300; font-size: 26px; line-height: 1.1; }
@@ -121,7 +122,7 @@
 
 /* ---------- smaller screens ---------- */
 @media (max-width: 1100px) {
-  .grid-res { grid-template-columns: minmax(130px, 1fr) repeat(3, minmax(90px, 1fr)) auto; }
+  .grid-res { grid-template-columns: minmax(130px, 1fr) repeat(3, minmax(90px, 1fr)) 272px; }
   .grid-res .act { grid-column: 1 / -1; justify-self: start; }
   .grid-res.grid-row--head span:last-child { display: none; }
 }
