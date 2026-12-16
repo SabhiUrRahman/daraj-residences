@@ -44,9 +44,11 @@
 .res .scan__types { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; padding-top: 48px; padding-bottom: 24px; }
 .res .scan__types button { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start; padding: 12px 12px 16px; row-gap: 14px; border: 1px solid rgba(255, 255, 255, .12); border-radius: 18px; background: rgba(255, 255, 255, .05); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); color: var(--pearl); text-align: left; transition: background 500ms var(--ease-io), color 500ms var(--ease-io), border-color 500ms var(--ease-io), translate var(--t-hover) var(--ease), scale 200ms var(--ease); }
 .res .scan__types button:active { scale: .98; }
-.rc__plan { display: grid; place-items: center; height: 56px; border-radius: 12px; background: rgba(255, 255, 255, .04); transition: background 500ms var(--ease-io); }
-.rc__plan svg { width: auto; height: 34px; overflow: visible; }
-.rc__plan rect, .rc__plan path { fill: none; stroke: var(--ice); stroke-opacity: .55; stroke-width: 1.2; vector-effect: non-scaling-stroke; transition: stroke 500ms var(--ease-io), stroke-opacity 500ms var(--ease-io); }
+/* a photo of the type runs edge to edge across the top of the card */
+.rc__photo { display: block; height: 88px; margin: -12px -12px 2px; overflow: hidden; border-radius: 17px 17px 0 0; background: rgba(255, 255, 255, .04); }
+.rc__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease); }
+@media (hover: hover) and (pointer: fine) { .res .scan__types button:hover .rc__photo img { transform: scale(1.05); } }
+@media (min-width: 1025px) and (max-height: 720px) { .rc__photo { height: 64px; } }
 .rc__text { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; padding-inline: 6px; }
 .rc__text .mono, .rc__text b { grid-column: 1 / -1; }
 .rc__text .mono { color: var(--ice); opacity: .8; }
@@ -58,9 +60,14 @@
 .rc__text small { margin-top: 8px; font-size: 13px; color: var(--muted); }
 .rc__text small + em { margin-top: 8px; text-align: right; }
 .rc__text em { font-style: normal; font-weight: 500; font-size: 13px; color: var(--ice); }
+/* availability set in the admin: "Few left" sits on the level row; sold out dims the card but keeps its jump */
+.rc__status { grid-row: 1; grid-column: 2; justify-self: end; align-self: center; padding: 2px 8px; border-radius: 999px; background: var(--ice); color: var(--cyan); font-size: 12px; font-weight: 500; line-height: 1.4; white-space: nowrap; }
+.is-few .rc__text .mono { grid-column: 1; }
+.res .scan__types button.is-sold .rc__photo, .res .scan__types button.is-sold .rc__text > :not(em) { opacity: .45; }
+/* hidden field that only bots fill in */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.cfoot__done.is-error, .eclipse__done.is-error { color: #ffb4a8; }
 .res .scan__types button.is-on { background: var(--pearl); border-color: var(--pearl); color: var(--ink); }
-.res .scan__types button.is-on .rc__plan { background: #dfe7ee; }
-.res .scan__types button.is-on .rc__plan rect, .res .scan__types button.is-on .rc__plan path { stroke: var(--cyan); stroke-opacity: .85; }
 .res .scan__types button.is-on .mono, .res .scan__types button.is-on em { color: var(--cyan); }
 .res .scan__types button.is-on small { color: var(--slate); }
 @media (hover: hover) and (pointer: fine) {
@@ -180,9 +187,7 @@
   .cfoot__top { grid-template-columns: 1fr; }
   .cfoot__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 32px; }
   .res .scan__types button { grid-template-columns: 1fr; gap: 8px; padding: 12px; }
-  .rc__plan { height: auto; background: none; place-items: start; }
-  .rc__plan svg { width: 56px; height: auto; }
-  .res .scan__types button.is-on .rc__plan { background: none; }
+  .rc__photo { height: 64px; }
   .rc__text { padding-inline: 0; }
   .rc__text small { display: none; }
   .res .scan__types { gap: 12px; }
@@ -234,8 +239,7 @@
   .page-c .res .scan__types { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-top: 20px; padding-bottom: 12px; }
   .page-c .res .scan__types button { grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; row-gap: 0; align-items: center; padding: 10px 12px 12px; border-radius: 14px; }
   .page-c .res .scan__types .rc__text { display: contents; }
-  .page-c .res .scan__types .rc__plan { grid-column: 2; grid-row: 1; justify-self: end; }
-  .page-c .res .scan__types .rc__plan svg { width: 34px; }
+  .page-c .res .scan__types .rc__photo { grid-column: 2; grid-row: 1; justify-self: end; width: 44px; height: 26px; margin: 0; border-radius: 8px; }
   .page-c .res .scan__types .rc__text .mono { grid-column: 1; grid-row: 1; }
   .page-c .res .scan__types .rc__text b { grid-column: 1 / -1; margin-top: 8px; font-size: 18px; white-space: nowrap; }
   .page-c .res .scan__types .rc__text em { grid-column: 1 / -1; margin-top: 3px; font-size: 12.5px; line-height: 1.3; text-align: left; }
@@ -252,10 +256,10 @@
   .page-c .amen__list { order: 2; grid-column: 1 / -1; }
 }
 /* short phone screens: keep the level, the card and the type cards apart */
-@media (max-width: 760px) and (min-height: 704px) and (max-height: 733px) {
+@media (max-width: 760px) and (min-height: 758px) and (max-height: 789px) {
   .page-c .res .scan__line2 { display: none; }
 }
-@media (max-width: 760px) and (max-height: 703px) {
+@media (max-width: 760px) and (max-height: 757px) {
   .page-c .res .scan__card { display: none; }
 }
 @media (max-width: 760px) and (max-height: 603px) {

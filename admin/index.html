@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Daraj admin</title>
+  <link rel="stylesheet" href="../src/admin/admin.css" />
+</head>
+<body class="adm">
+  <!-- sign in -->
+  <div class="signin" id="signin" hidden>
+    <div class="signin__brand">
+      <p class="adm-logo">UFUQ <span class="ar">أفق</span></p>
+      <div>
+        <p class="mono signin__place">Al Jaddaf Waterfront · Dubai</p>
+        <p class="signin__word" aria-hidden="true">DARAJ</p>
+        <p class="signin__lead">The team side of the site: leads, prices and availability.</p>
+      </div>
+    </div>
+    <main class="signin__side">
+      <form class="signin__form" id="signin-form" novalidate>
+        <p class="mono">Daraj admin</p>
+        <h1 class="adm-title">Sign in</h1>
+        <label class="fld"><span class="mono">Email</span><input name="email" type="email" autocomplete="username" required /></label>
+        <label class="fld"><span class="mono">Password</span><input name="password" type="password" autocomplete="current-password" required /></label>
+        <button class="abtn abtn--ink abtn--wide" type="submit">Sign in</button>
+        <p class="signin__msg" id="signin-msg" role="alert" hidden></p>
+        <p class="signin__note">Only the Daraj team can sign in. Ask the site owner for an account.</p>
+        <a class="signin__back" href="../c/">← Back to the site</a>
+      </form>
+    </main>
+  </div>
+
+  <!-- signed in -->
+  <div class="app" id="app" hidden>
+    <aside class="side">
+      <p class="adm-logo">UFUQ <span class="ar">أفق</span></p>
+      <p class="mono side__label">Daraj admin</p>
+      <nav class="side__nav" aria-label="Admin">
+        <a href="#leads" data-view="leads">Leads <span class="side__count" id="new-count" hidden></span></a>
+        <a href="#residences" data-view="residences">Residences</a>
+        <a href="#site" data-view="site">Site details</a>
+        <a href="#amenities" data-view="amenities">Amenities</a>
+      </nav>
+      <div class="side__foot">
+        <a href="../c/" target="_blank" rel="noopener">Open the site →</a>
+        <p class="side__who" id="who"></p>
+        <button class="side__out" id="signout" type="button">Sign out</button>
+      </div>
+    </aside>
+    <main class="main" id="main" tabindex="-1">
+      <header class="main__head">
+        <div>
+          <p class="mono" id="view-eyebrow"></p>
+          <h1 class="adm-title" id="view-title"></h1>
+        </div>
+        <p class="live" id="live" data-state="connecting"><i aria-hidden="true"></i><span>Connecting…</span></p>
+      </header>
+      <div id="view"></div>
+    </main>
+  </div>
+
+  <!-- signed in, but not on the team -->
+  <main class="notadmin" id="notadmin" hidden>
+    <p class="mono">Daraj admin</p>
+    <h1 class="adm-title">Not on the team</h1>
+    <p>This account can sign in, but it is not one of the Daraj admins, so it cannot see requests or change the site.</p>
+    <button class="abtn abtn--ink" id="signout2" type="button">Sign out</button>
+  </main>
+
+  <noscript><p style="padding:40px">The admin needs JavaScript.</p></noscript>
+  <script type="module" src="../src/admin/admin.js"></script>
+</body>
+</html>

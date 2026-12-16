@@ -13,6 +13,7 @@ export default defineConfig({
         a: resolve(import.meta.dirname, 'a/index.html'),
         b: resolve(import.meta.dirname, 'b/index.html'),
         c: resolve(import.meta.dirname, 'c/index.html'),
+        admin: resolve(import.meta.dirname, 'admin/index.html'),
       },
     },
   },

@@ -3,6 +3,7 @@ import { gsap, ScrollTrigger, EASE, REDUCED, initCommon } from '../shared/motion
 import { initMap } from '../shared/map.js';
 import { ideaA, architecture, scanA, insideA, amenities, ownership } from '../a/sections.js';
 import { liveHero, dive, stack, eclipse } from '../b/sections.js';
+import { startLive, sendLead } from './live.js';
 import roomLiving from '../img/apartment.webp';
 import roomDining from '../img/dining.webp';
 
@@ -20,6 +21,7 @@ const trig = (k) => $(`[data-dd="${k}"] .nav__trigger`, nav);
 const lenis = initCommon({
   nav,
   themeLine: '56px', // the nav's own height on screen
+  send: sendLead, // the viewing and brochure forms store their request
   sections: [
     { el: $('#arrival'), theme: 'light' },
     { el: $('#idea'), link: trig('tower'), theme: 'dark' },
@@ -54,6 +56,8 @@ architecture();
     { max: 62, type: 'Sky Penthouse', beds: '4 + pool', area: '410 m²', view: 'Full skyline', price: 'On request', zone: 'the penthouses.' },
   ];
   const scan = scanA({ lenis, zones });
+  // residences, prices and amenities come from the database once it answers, and stay live
+  startLive({ zones, refreshScan: () => scan && scan.refresh() });
   const jumps = [...document.querySelectorAll('.res .scan__types button')].map((b) => Number(b.dataset.jump));
   // phones: the level card sits just above the type cards, whatever their height
   const types = document.querySelector('.res .scan__types');

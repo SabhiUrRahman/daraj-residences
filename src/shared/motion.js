@@ -138,15 +138,16 @@ export function imageReveals(root = document) {
 // Numbers count up once when they enter: data-count="248" data-suffix=" m" data-prefix="AED ".
 export function counters(root = document) {
   root.querySelectorAll('[data-count]').forEach((el) => {
-    const end = parseFloat(el.dataset.count);
-    const dec = (el.dataset.count.split('.')[1] || '').length;
+    // the target is read as the count runs, so a value that arrives later from the database still lands right
+    const end = () => parseFloat(el.dataset.count);
+    const dec = () => (el.dataset.count.split('.')[1] || '').length;
     const pre = el.dataset.prefix || '';
     const suf = el.dataset.suffix || '';
-    const fmt = (v) => pre + v.toFixed(dec).replace(/\B(?=(\d{3})+(?!\d))/g, el.dataset.sep || '') + suf;
-    if (REDUCED) { el.textContent = fmt(end); return; }
-    const o = { v: 0 };
+    const fmt = (v) => pre + v.toFixed(dec()).replace(/\B(?=(\d{3})+(?!\d))/g, el.dataset.sep || '') + suf;
+    if (REDUCED) { el.textContent = fmt(end()); el.dataset.counted = '1'; return; }
+    const o = { p: 0 };
     el.textContent = fmt(0);
-    gsap.to(o, { v: end, duration: 1.6, ease: EASE, onUpdate: () => (el.textContent = fmt(o.v)), scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
+    gsap.to(o, { p: 1, duration: 1.6, ease: EASE, onUpdate: () => (el.textContent = fmt(o.p * end())), onComplete: () => { el.dataset.counted = '1'; }, scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
   });
 }
 
@@ -170,18 +171,37 @@ export function setYear() {
   document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
 }
 
-// Simple glass form: no backend in the concept; show a confirmation.
-export function conceptForms() {
+// Glass forms. With `send` (the dynamic page) the request is stored first and the form says
+// whether it worked; without it the form only shows its confirmation.
+export function conceptForms(send) {
   document.querySelectorAll('form[data-concept]').forEach((f) => {
-    f.addEventListener('submit', (e) => {
+    f.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const done = f.querySelector('[data-done]');
-      if (done) { done.hidden = false; gsap.fromTo(done, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, ease: EASE }); }
+      if (f.dataset.busy || f.dataset.sent) return;
       const b = f.querySelector('button[type="submit"]');
+      const done = f.querySelector('[data-done]');
+      let ok = true;
+      if (send) {
+        f.dataset.busy = '1';
+        if (b) b.disabled = true;
+        ok = await send(f);
+        delete f.dataset.busy;
+        if (b) b.disabled = false;
+      }
+      if (done) {
+        if (!done.dataset.okText) done.dataset.okText = done.textContent;
+        done.textContent = ok ? done.dataset.okText : (done.dataset.error || 'That did not go through. Please try again.');
+        done.classList.toggle('is-error', !ok);
+        done.hidden = false;
+        gsap.fromTo(done, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, ease: EASE });
+      }
+      if (!ok) return;
+      f.dataset.sent = '1';
       if (b && b.classList.contains('btn')) {
         delete b.dataset.ready;
         b.textContent = 'Request sent';
         enhanceButtons(f);
+        b.disabled = true;
       } else if (b) {
         b.disabled = true;
       }
@@ -189,7 +209,7 @@ export function conceptForms() {
   });
 }
 
-export function initCommon({ nav, sections = [], themeLine } = {}) {
+export function initCommon({ nav, sections = [], themeLine, send } = {}) {
   const lenis = initLenis();
   initNav(nav, lenis);
   enhanceButtons();
@@ -201,7 +221,7 @@ export function initCommon({ nav, sections = [], themeLine } = {}) {
   reveals();
   imageReveals();
   counters();
-  conceptForms();
+  conceptForms(send);
   setYear();
   window.addEventListener('load', () => ScrollTrigger.refresh());
   return lenis;

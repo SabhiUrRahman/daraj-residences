@@ -128,7 +128,9 @@ export function scanA({ lenis, onZone, zones: customZones } = {}) {
     if (lenis) lenis.scrollTo(y, { duration: 1.6 }); else window.scrollTo({ top: y, behavior: 'smooth' });
   };
   tabs.forEach((t) => t.addEventListener('click', () => jump(Number(t.dataset.jump))));
-  return { jump };
+  // redraw the card for the current level (the zones changed, for example from the database)
+  const refresh = () => { zi = -1; update(st.progress); };
+  return { jump, refresh };
 }
 
 /* ---------- 06 · Inside: slab bands ---------- */
@@ -201,7 +203,9 @@ export function amenities() {
   const set = (i) => {
     $$('[data-amen]', sec).forEach((b) => { b.classList.toggle('is-on', Number(b.dataset.amen) === i); b.setAttribute('aria-pressed', String(Number(b.dataset.amen) === i)); });
     imgs.forEach((im, k) => im.classList.toggle('is-on', k === i));
-    title.textContent = cap[i][0]; text.textContent = cap[i][1];
+    // a caption set on the photo (from the markup or the database) wins over the default
+    title.textContent = imgs[i].dataset.capTitle || cap[i][0];
+    text.textContent = imgs[i].dataset.capText || cap[i][1];
     if (!REDUCED) gsap.fromTo([title, text], { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: EASE, stagger: 0.08 });
   };
   $$('[data-amen]', sec).forEach((b) => {
